@@ -18,6 +18,8 @@ Un mapa que muestra qué museos, teatros, bibliotecas y centros culturales hay c
 ![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?style=for-the-badge&logo=leaflet&logoColor=white)
 ![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-datos-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white)
 
+### [Abrir Andemos en línea](https://domimoly.github.io/Andemos/)
+
 </div>
 
 **Proyecto personal de datos** · 2026.
@@ -91,6 +93,7 @@ flowchart LR
 - Las carteleras se vuelven a leer una vez al día. Si un sitio no responde, se conserva lo último que se leyó.
 - Una fila mala en la tabla de actividades se avisa en la terminal y no bota las demás.
 - El mapa, la letra y los datos vienen incluidos: solo el estado de la red y las carteleras necesitan internet.
+- La versión en línea es una demostración en GitHub Pages. GitHub Actions corre las pruebas, lee las carteleras y la rehace una vez al día. Como ahí no hay servidor, no muestra las estaciones cerradas.
 
 ## Modelo de datos
 
@@ -164,10 +167,10 @@ Se abre en <http://localhost:5050>.
 | Comando | Qué hace |
 |---|---|
 | `python -m andemos` | Abre el mapa |
-| `python -m andemos extraer` | Vuelve a descargar los datos |
+| `python -m andemos extraer` | Vuelve a descargar los datos. Con nombres descarga solo algunos: `extraer cineteca calendarios` |
 | `python -m andemos cargar` | Limpia los datos y rehace la base |
 | `python -m andemos revisar` | Dice qué lugares se quedan sin actividades, qué fichas están viejas y qué enlaces ya no abren |
-| `python -m andemos exportar` | Crea una copia en un solo archivo HTML, con el último estado guardado |
+| `python -m andemos exportar` | Crea una copia en un solo archivo HTML, con el último estado guardado. Con `--publica` va sin el estado, para subirla a internet |
 
 ### Anotar una actividad
 
