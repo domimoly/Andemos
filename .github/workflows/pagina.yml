@@ -1,0 +1,40 @@
+name: Página
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Leer las carteleras del día
+        run: python -m andemos extraer calendarios cineteca
+        continue-on-error: true
+      - run: python -m andemos exportar --publica
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
+      - id: publicar
+        uses: actions/deploy-pages@v5
