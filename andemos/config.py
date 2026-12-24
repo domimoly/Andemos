@@ -5,7 +5,7 @@ CRUDO = RAIZ / "datos" / "crudo"
 WEB = RAIZ / "web"
 BASE = RAIZ / "datos" / "andemos.db"
 
-AGENTE = "andemos/1.0 (proyecto academico)"
+AGENTE = "andemos/1.0 (proyecto personal)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 METRO = "https://www.metro.cl/api/estadoRedDetalle.php"

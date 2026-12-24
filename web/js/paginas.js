@@ -1,7 +1,7 @@
 const pagina = $('#pagina');
 const barra = (ancho, c = 'var(--neutra)') => `<i class="barrita" style="--w:${ancho.toFixed(1)}%;--c:${c}"></i>`;
 
-const PIE = '<footer class="pie"><a href="#/acerca">Acerca de Andemos</a><p>Proyecto académico independiente, sin relación con Metro de Santiago.</p></footer>';
+const PIE = '<footer class="pie"><a href="#/acerca">Acerca de Andemos</a><p>Proyecto personal independiente, sin relación con Metro de Santiago.</p></footer>';
 const filtro = { texto: '', tipo: '', linea: '', con: new Set() };
 const CON = {
   quiero: [MARCADOR, 'Quiero ir', quiereIr],
@@ -125,6 +125,6 @@ function verAcerca() {
         <section><h2>De dónde salen los datos</h2><p>El mapa y los lugares son de colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Algunas redes sociales vienen de <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. El estado de las estaciones viene de <a href="https://www.metro.cl/" target="_blank" rel="noopener">metro.cl</a>. Las funciones de la <a href="https://cinetecanacional.gob.cl/cartelera/" target="_blank" rel="noopener">Cineteca</a> y del <a href="https://teatrouc.uc.cl/eventos/" target="_blank" rel="noopener">Teatro UC</a> se leen solas, una vez al día, de lo que publican como datos. Las demás actividades y las entradas se revisan a mano en el sitio de cada lugar.</p></section>
         <section><h2>Antes de ir</h2><p>Muestra lugares, y solo algunos tienen sus actividades. Los horarios y precios pueden cambiar, así que confírmalos en el sitio del lugar.</p></section>
       </div>
-      <p class="aparte">Proyecto académico independiente. No es un sitio de Metro de Santiago ni tiene relación con la empresa.</p>
+      <p class="aparte">Proyecto personal independiente. No es un sitio de Metro de Santiago ni tiene relación con la empresa.</p>
     </div>`;
 }
