@@ -1,0 +1,24 @@
+{
+  "quitar": ["Librairie Française", "Libreria N&R", "Campus Eucarístico del Santuario", "Escenario", "Biblioteca", "Anfiteatro",
+             "Galería de Arte", "Anexo Biblioteca", "Biblioteca Escolar Futuro", "Archivo del Liceo de Aplicación",
+             "Santuario Inmaculada Concepción", "Centro Interactivo de los Conocimientos", "P. Alfonso Escudero OSA"],
+  "cadenas": "^(Cinemark|Cineplanet|Cin[eé]polis|MUVIX)",
+  "nombres": {
+    "Centro de Extención Balmaceda Arte Joven": "Centro de Extensión Balmaceda Arte Joven",
+    "Galerí AFA": "Galería AFA",
+    "Galeria NAC": "Galería NAC",
+    "Galeria Fotográfica FLACH": "Galería Fotográfica FLACH",
+    "Galeria de Arte Aninat": "Galería de Arte Aninat",
+    "Teatro Nescafe de las Artes": "Teatro Nescafé de las Artes",
+    "Museo de Arte Contemporaneo": "Museo de Arte Contemporáneo",
+    "Cafe Literario Parque Balmaceda": "Café Literario Parque Balmaceda",
+    "Biblio Metro": "Bibliometro",
+    "BiblioMetro": "Bibliometro",
+    "Cinepolis": "Cinépolis",
+    "Santigo de Chile": "Santiago",
+    "Maipu": "Maipú",
+    "Peñalolen": "Peñalolén",
+    "San Joaquin": "San Joaquín"
+  },
+  "cambiar": {}
+}

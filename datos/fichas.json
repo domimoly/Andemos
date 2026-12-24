@@ -1,0 +1,759 @@
+{
+  "revisado": "2026-12-23",
+  "grupos": [
+    {
+      "nombre": "^(Bibliometro|Bibliotren)",
+      "entrada": "gratis",
+      "precio": "Inscribirse y pedir libros también es gratis",
+      "fuente": "https://www.cultura.gob.cl/actualidad/ministerio-de-las-culturas-celebra-30-anos-de-bibliometro-acercando-la-lectura-a-miles-de-personas/"
+    },
+    {
+      "nombre": "^Biblioteca (Municipal|Pública|Nicomedes Guzmán)|^Biblioparque",
+      "entrada": "gratis",
+      "precio": "Hacerse socio no tiene costo",
+      "fuente": "https://www.chileatiende.gob.cl/fichas/1105/1/pdf"
+    },
+    {
+      "nombre": "^Café Literario",
+      "entrada": "gratis",
+      "fuente": "https://www.radioagricultura.cl/entretencion/hoy-se-sale/febrero-para-celebrar-el-amor-panoramas-gratuitos-en-las-bibliotecas-de-providencia_20260213/"
+    },
+    {
+      "nombre": "^Biblioteca Nacional de Chile$",
+      "entrada": "gratis",
+      "fuente": "https://www.bibliotecanacionaldigital.gob.cl/pywb/all/20180402020146oe_/http://www.dibam.cl/englishoverview/701/w3-article-84015.html"
+    },
+    {
+      "nombre": "^Biblioteca de Santiago$",
+      "entrada": "gratis",
+      "fuente": "https://www.latercera.com/finde/noticia/la-biblioteca-de-santiago-tiene-teatro-familiar-y-gratuito-estas-vacaciones-de-invierno/"
+    },
+    {
+      "nombre": "^Biblioespacio Mónica Briones",
+      "entrada": "gratis",
+      "fuente": "https://www.chileatiende.gob.cl/fichas/139877/1/pdf"
+    }
+  ],
+  "lugares": {
+    "node/10925461823": {
+      "resumen": "Arte chileno y extranjero en un palacio de 1910, al lado del Parque Forestal.",
+      "entrada": "gratis",
+      "mascotas": "no",
+      "nota": "Solo perros guía o de apoyo con certificado",
+      "horario": "mar a dom 10:00-18:30",
+      "fuente": "https://www.mnba.gob.cl/planifica-tu-visita",
+      "accesible": "si",
+      "web": "https://www.mnba.gob.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/mnbachile",
+        "facebook": "https://www.facebook.com/MNBAChile",
+        "x": "https://x.com/MNBAChile",
+        "youtube": "https://www.youtube.com/user/MNBACHILE"
+      }
+    },
+    "relation/1205050": {
+      "resumen": "Fósiles, animales y naturaleza de Chile, dentro del Parque Quinta Normal. Por ahora se visita solo el primer piso.",
+      "entrada": "gratis",
+      "horario": "mar a sáb 10:00-17:30; dom y festivos 11:00-17:30",
+      "fuente": "https://www.mnhn.gob.cl/planifica-tu-visita",
+      "mascotas": "no",
+      "nota": "Solo perros de asistencia",
+      "accesible": "si",
+      "web": "https://www.mnhn.gob.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/mnhncl",
+        "facebook": "https://www.facebook.com/MNHNcl",
+        "x": "https://x.com/MNHNcl",
+        "youtube": "https://www.youtube.com/channel/UCEaqSo74s4BkfyT10G5jw8A"
+      },
+      "familia": true
+    },
+    "node/289339612": {
+      "resumen": "Exposiciones, talleres y artesanía bajo la Plaza de la Ciudadanía, al lado de La Moneda.",
+      "entrada": "gratis",
+      "horario": "mar a dom 10:15-18:45",
+      "fuente": "https://www.cclm.cl/",
+      "accesible": "si",
+      "web": "https://www.cclm.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/CCPLM",
+        "facebook": "https://www.facebook.com/centro.cultural.la.moneda",
+        "x": "https://x.com/ccplm",
+        "youtube": "https://www.youtube.com/channel/UCW7O8AszwWy4U71ZIEbi2Og"
+      }
+    },
+    "way/37356526": {
+      "resumen": "Teatro, danza, música y exposiciones en plena Alameda.",
+      "entrada": "mixta",
+      "precio": "Exposiciones gratis, las funciones se pagan aparte",
+      "fuente": "https://gam.cl/es/experiencia/preguntas-frecuentes/",
+      "accesible": "si",
+      "mascotas": "afuera",
+      "nota": "En las plazas, con correa. Adentro, solo perros de asistencia",
+      "horario": "lun a dom 09:00-22:00",
+      "web": "https://gam.cl/es/",
+      "redes": {
+        "instagram": "https://www.instagram.com/centrogam",
+        "facebook": "https://www.facebook.com/centroGAM",
+        "x": "https://x.com/centrogam",
+        "youtube": "https://www.youtube.com/user/CentroGam",
+        "tiktok": "https://www.tiktok.com/@centrogam"
+      }
+    },
+    "way/80216503": {
+      "resumen": "Testimonios, archivos y muestras sobre las violaciones a los derechos humanos durante la dictadura.",
+      "entrada": "gratis",
+      "horario": "mar a dom 10:00-18:00",
+      "fuente": "https://santiagounlocked.com/es/guide/museos/museum-of-memory-and-human-rights/",
+      "web": "https://mmdh.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museodelamemoria",
+        "facebook": "https://www.facebook.com/MuseodelaMemoriaChile",
+        "x": "https://x.com/MuseoMemoriaCL",
+        "youtube": "https://www.youtube.com/user/museomemoriayddhh",
+        "tiktok": "https://www.tiktok.com/@museomemoriacl"
+      }
+    },
+    "way/389978949": {
+      "resumen": "Teatro, música y exposiciones en la avenida Matucana. En enero recibe parte del festival Teatro a Mil.",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://www.m100.cl/programacion/teatro/festival-teatro-a-mil-2027/",
+      "web": "https://www.m100.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/matucana100",
+        "facebook": "https://www.facebook.com/Matucana100",
+        "x": "https://x.com/Matucana100",
+        "youtube": "https://www.youtube.com/user/matucanacien",
+        "tiktok": "https://www.tiktok.com/@matucana100"
+      }
+    },
+    "node/8197637769": {
+      "nombre": "Museo de Arte Contemporáneo, Parque Forestal",
+      "resumen": "El museo de la Universidad de Chile que está detrás del Bellas Artes.",
+      "entrada": "gratis",
+      "fuente": "https://mac.uchile.cl/",
+      "web": "https://mac.uchile.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museo_mac",
+        "x": "https://x.com/Museo_MAC"
+      },
+      "horario": "mar a dom 10:30-17:30"
+    },
+    "way/530129252": {
+      "nombre": "Museo de Arte Contemporáneo, Quinta Normal",
+      "resumen": "La segunda sede del museo de la Universidad de Chile, en un palacio dentro de Quinta Normal.",
+      "entrada": "gratis",
+      "horario": "mar a dom 10:30-17:30",
+      "fuente": "https://mac.uchile.cl/con-muestras-de-peru-argentina-y-chile-mac-quinta-normal-inauguro-su-segundo-periodo-de-exposiciones-del-2026/",
+      "web": "https://mac.uchile.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museo_mac",
+        "x": "https://x.com/Museo_MAC"
+      }
+    },
+    "node/1297763053": {
+      "nombre": "Museo Chileno de Arte Precolombino",
+      "resumen": "Más de once mil piezas de los pueblos que vivían en América antes de la llegada de los europeos.",
+      "entrada": "pagada",
+      "precio": "$3.000, universitarios $1.000. Gratis el primer domingo del mes",
+      "horario": "mar a dom 10:00-18:00",
+      "fuente": "https://museo.precolombino.cl/planifica-tu-visita-2/venta-de-entradas/",
+      "accesible": "si",
+      "redes": {
+        "instagram": "https://www.instagram.com/museoprecolombino",
+        "facebook": "https://www.facebook.com/museochilenodearteprecolombino",
+        "x": "https://x.com/precolombinocl",
+        "youtube": "https://www.youtube.com/channel/UCPxRJKnHIF_lE9nN9sc6LVw",
+        "tiktok": "https://www.tiktok.com/@museoprecolombino"
+      }
+    },
+    "node/1214175916": {
+      "resumen": "La casa que Pablo Neruda construyó a los pies del cerro San Cristóbal para Matilde Urrutia.",
+      "entrada": "pagada",
+      "precio": "$11.000, rebajada $4.500",
+      "mascotas": "no",
+      "horario": "mar a dom 10:00-18:00",
+      "fuente": "https://fundacionneruda.org/informaciones/",
+      "web": "https://fundacionneruda.org/",
+      "redes": {
+        "instagram": "https://www.instagram.com/fundacionneruda",
+        "facebook": "https://www.facebook.com/fundacionneruda",
+        "x": "https://x.com/fundacionneruda"
+      }
+    },
+    "way/607199304": {
+      "resumen": "Museo de arte interactivo frente a Quinta Normal, para ir con niños.",
+      "entrada": "pagada",
+      "precio": "$3.500, estudiantes $2.000, niños $1.500. Martes de 13:00 a 17:00, gratis",
+      "horario": "mar a vie 09:00-17:00; sáb a dom 11:00-18:00",
+      "fuente": "https://www.artequin.cl/consigue-tu-entrada/",
+      "redes": {
+        "instagram": "https://www.instagram.com/artequin",
+        "facebook": "https://www.facebook.com/MuseoArtequin",
+        "youtube": "https://www.youtube.com/channel/UCM2hzy2mJ-pX4lo5rK0Jl6A",
+        "tiktok": "https://www.tiktok.com/@museoartequin"
+      },
+      "familia": true
+    },
+    "way/39633984": {
+      "resumen": "Ciencia para tocar y probar, para ir con niños.",
+      "entrada": "pagada",
+      "precio": "$8.500, niños y estudiantes $7.500",
+      "horario": "mar 09:30-13:30; mié a vie 09:30-17:30; sáb y dom 10:00-18:00",
+      "fuente": "https://www.mim.cl/planifica-tu-visita",
+      "accesible": "si",
+      "redes": {
+        "instagram": "https://www.instagram.com/centro.interactivo",
+        "facebook": "https://www.facebook.com/MIM.museo",
+        "x": "https://x.com/centro_inter",
+        "youtube": "https://www.youtube.com/@Centro.Interactivo"
+      },
+      "familia": true
+    },
+    "way/112317702": {
+      "resumen": "Ballet, ópera y conciertos en el centro de Santiago.",
+      "fuente": "https://municipal.cl/",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "web": "https://municipal.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/municipaldesantiago",
+        "facebook": "https://www.facebook.com/municipaldesantiago",
+        "x": "https://x.com/MunicipaldeStgo",
+        "youtube": "https://www.youtube.com/user/municipalstgo",
+        "tiktok": "https://www.tiktok.com/@municipaldesantiago"
+      }
+    },
+    "node/10963945038": {
+      "entrada": "gratis",
+      "fuente": "https://www.mhn.gob.cl/servicios/museo-cerrado-temporalmente-reserva-de-visitas-educativas-para-delegaciones-escolares-y",
+      "cerrado": true,
+      "resumen": "La historia de Chile en la Plaza de Armas.",
+      "web": "https://www.mhn.gob.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/mhnchile",
+        "facebook": "https://www.facebook.com/museohistoriconacional",
+        "x": "https://x.com/mhnchile",
+        "youtube": "https://www.youtube.com/channel/UCNCIc1UwKNxUNyIh2Q-ePeQ"
+      }
+    },
+    "way/173295662": {
+      "horario": "mar a vie 11:00-19:15; sáb y dom 11:30-17:00",
+      "web": "https://www.bibliotecasantiago.gob.cl/",
+      "fuente": "https://www.bibliotecasantiago.gob.cl/faq",
+      "resumen": "Biblioteca pública grande, en la avenida Matucana.",
+      "redes": {
+        "instagram": "https://www.instagram.com/bibliotecadesantiago",
+        "facebook": "https://www.facebook.com/Bibliotecadstgo",
+        "youtube": "https://www.youtube.com/user/BDSCHILE"
+      }
+    },
+    "relation/6123552": {
+      "mascotas": "no",
+      "nota": "Solo perros guía o de apoyo emocional",
+      "fuente": "https://www.bibliotecanacional.gob.cl/planifica-tu-visita",
+      "resumen": "Libros, diarios y salas de lectura en un edificio de la Alameda, al lado del cerro Santa Lucía.",
+      "redes": {
+        "instagram": "https://www.instagram.com/bnchile",
+        "facebook": "https://www.facebook.com/BibliotecaNacionaldeChile",
+        "x": "https://x.com/BNChile",
+        "youtube": "https://www.youtube.com/c/BibliotecaNacionaldeChile"
+      }
+    },
+    "way/451963919": {
+      "redes": {
+        "instagram": "https://www.instagram.com/culturalagranja",
+        "facebook": "https://www.facebook.com/espacio.matta",
+        "x": "https://x.com/EspacioMatta"
+      }
+    },
+    "way/664529816": {
+      "entrada": "gratis",
+      "accesible": "parcial",
+      "horario": "mar a vie 10:00-18:30; sáb 10:00-17:00",
+      "fuente": "https://www.museovicunamackenna.gob.cl/visita-el-museo",
+      "resumen": "La vida y las ideas de Benjamín Vicuña Mackenna. Tiene ascensor y rampa, pero el baño no es accesible.",
+      "redes": {
+        "instagram": "https://www.instagram.com/museociudadano",
+        "facebook": "https://www.facebook.com/museociudadano",
+        "x": "https://x.com/museociudadano"
+      }
+    },
+    "node/1297908112": {
+      "redes": {
+        "instagram": "https://www.instagram.com/museosanfranciscochile",
+        "facebook": "https://www.facebook.com/MuseoSanFranciscoChile"
+      }
+    },
+    "node/1773356036": {
+      "accesible": "si",
+      "mascotas": "no",
+      "nota": "Solo perros guía",
+      "horario": "mar a vie 10:00-18:00; sáb, dom y feriados 11:00-19:00",
+      "web": "https://mavi.uc.cl/",
+      "fuente": "https://mavi.uc.cl/ubicacion-y-horarios/",
+      "resumen": "Arte contemporáneo chileno en la plaza Mulato Gil de Castro, barrio Lastarria.",
+      "redes": {
+        "instagram": "https://www.instagram.com/mavichile",
+        "facebook": "https://www.facebook.com/mavichile",
+        "youtube": "https://www.youtube.com/channel/UCSszc9MEi-PkK1yLHi0WeSA"
+      }
+    },
+    "node/5604506491": {
+      "redes": {
+        "instagram": "https://www.instagram.com/mubochile",
+        "facebook": "https://www.facebook.com/mubochile",
+        "x": "https://x.com/mubochile",
+        "youtube": "https://www.youtube.com/channel/UCPYR2DLX_mvlHsUq8gHIBtw"
+      }
+    },
+    "way/828126833": {
+      "entrada": "pagada",
+      "precio": "$1.000. Gratis los domingos",
+      "accesible": "si",
+      "horario": "mar a vie 10:00-18:00; sáb y dom 11:00-18:00",
+      "web": "https://www.mssa.cl/",
+      "fuente": "https://www.mssa.cl/visitar/",
+      "resumen": "Obras que artistas de todo el mundo donaron a Chile, en una casona del barrio República.",
+      "redes": {
+        "instagram": "https://www.instagram.com/mssachile",
+        "facebook": "https://www.facebook.com/mssachile",
+        "x": "https://x.com/mssachile",
+        "youtube": "https://www.youtube.com/channel/UCmRnHBtl2JTZ1Rg6p6st8Ww"
+      },
+      "fechas": {
+        "2026-12-24": "10:00-13:00",
+        "2026-12-31": "10:00-13:00"
+      },
+      "mascotas": "no",
+      "nota": "Solo perros de asistencia"
+    },
+    "way/479823631": {
+      "redes": {
+        "instagram": "https://www.instagram.com/centro_nave",
+        "facebook": "https://www.facebook.com/nave.centrodecreacionyresidencia",
+        "x": "https://x.com/centro_nave"
+      }
+    },
+    "node/10917409223": {
+      "web": "https://www.artdec.gob.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museoartesdecorativas",
+        "facebook": "https://www.facebook.com/museoartesdecorativaschile",
+        "x": "https://x.com/museoartdec"
+      }
+    },
+    "node/2283670628": {
+      "web": "https://www.museodelaeducacion.gob.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museodelaeducacion",
+        "facebook": "https://www.facebook.com/Museo.Educacion",
+        "youtube": "https://www.youtube.com/channel/UCl2uOZh14viSnV8Ql24xY8Q"
+      }
+    },
+    "way/24964200": {
+      "horario": "lun a dom 07:00-20:00",
+      "web": "https://www.estacionmapocho.cl/",
+      "fuente": "https://www.estacionmapocho.cl/",
+      "resumen": "Ferias, conciertos y exposiciones en una antigua estación de trenes.",
+      "redes": {
+        "instagram": "https://www.instagram.com/estacionmapocho",
+        "facebook": "https://www.facebook.com/ccestacionmapocho",
+        "x": "https://x.com/EstacionMapocho",
+        "youtube": "https://www.youtube.com/channel/UCsdeLi7mgPN9dSwcmuSvUCQ"
+      }
+    },
+    "way/1180488146": {
+      "horario": "mar a sáb 10:00-17:30",
+      "fuente": "https://www.museovioletaparra.cl/",
+      "resumen": "Arpilleras, óleos y música de Violeta Parra.",
+      "redes": {
+        "instagram": "https://www.instagram.com/museovioletaparra",
+        "facebook": "https://www.facebook.com/MuseoVioletaParra",
+        "x": "https://x.com/museovparra",
+        "youtube": "https://www.youtube.com/channel/UCr2oo8fRkRg7C5zlKPN1Lpg",
+        "tiktok": "https://www.tiktok.com/@museovioletaparra"
+      }
+    },
+    "way/405045346": {
+      "entrada": "pagada",
+      "precio": "Películas $6.000, niños y mayores de 60 años $5.500. Funciones musicales $12.000",
+      "web": "https://planetariochile.cl/",
+      "fuente": "https://planetariochile.cl/",
+      "resumen": "Películas y charlas sobre el cielo en una cúpula, dentro de la Universidad de Santiago.",
+      "redes": {
+        "instagram": "https://www.instagram.com/planetariochile",
+        "facebook": "https://www.facebook.com/PlanetarioChile",
+        "x": "https://x.com/PlanetarioChile",
+        "youtube": "https://www.youtube.com/c/PlanetarioChileUSACH"
+      },
+      "familia": true
+    },
+    "way/705255870": {
+      "web": "https://www.londres38.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/londres38.cl",
+        "facebook": "https://www.facebook.com/londres38",
+        "x": "https://x.com/Londres_38",
+        "youtube": "https://www.youtube.com/londres38",
+        "tiktok": "https://www.tiktok.com/@londres.38"
+      }
+    },
+    "node/14318729101": {
+      "entrada": "gratis",
+      "precio": "La programación de diciembre es gratis",
+      "web": "https://cinetecanacional.gob.cl/",
+      "fuente": "https://cinetecanacional.gob.cl/",
+      "resumen": "Cine chileno y películas restauradas, bajo la Plaza de la Ciudadanía.",
+      "redes": {
+        "instagram": "https://www.instagram.com/cinetecanacionalcl",
+        "facebook": "https://www.facebook.com/CinetecaNacionalChile",
+        "x": "https://x.com/CinetecaChile",
+        "youtube": "https://www.youtube.com/@CinetecaChile",
+        "tiktok": "https://www.tiktok.com/@cinetecachile"
+      }
+    },
+    "way/51966161": {
+      "resumen": "Dos salas frente a la Plaza Ñuñoa. Solo la Sala Ana González tiene acceso en silla de ruedas.",
+      "entrada": "pagada",
+      "precio": "$14.000, estudiantes $7.000. Los festivales tienen otro valor",
+      "accesible": "parcial",
+      "web": "https://teatrouc.uc.cl/",
+      "fuente": "https://teatrouc.uc.cl/boleteria/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatrouc",
+        "facebook": "https://www.facebook.com/TeatroUC.oficial",
+        "x": "https://x.com/teatrouc",
+        "youtube": "https://www.youtube.com/channel/UCzWI9newfMUTuf1t-7_wURg"
+      }
+    },
+    "way/448969937": {
+      "horario": "lun a sáb 10:00-20:00",
+      "web": "https://ccesantiago.aecid.es/",
+      "fuente": "https://ccesantiago.aecid.es/",
+      "redes": {
+        "instagram": "https://www.instagram.com/ccesantiago",
+        "facebook": "https://www.facebook.com/CCESantiago",
+        "youtube": "https://www.youtube.com/channel/UC1NBtdeqisXwwtZjpFRSBGQ"
+      }
+    },
+    "node/11908155807": {
+      "resumen": "La sala del teatro de la Universidad de Chile, a una cuadra de La Moneda.",
+      "entrada": "pagada",
+      "precio": "Boletería de miércoles a sábado, 16:00 a 20:00",
+      "fuente": "https://tnch.uchile.cl/quienes-somos/horario-como-llegar",
+      "web": "https://tnch.uchile.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatronacionalchileno",
+        "facebook": "https://www.facebook.com/TNCH1941",
+        "x": "https://x.com/tnchtnch",
+        "youtube": "https://www.youtube.com/channel/UC_cwHkmIGMOk0Wi6ByOqs3g"
+      }
+    },
+    "node/669582512": {
+      "entrada": "pagada",
+      "precio": "$5.000 de lunes a miércoles, $6.000 de jueves a domingo",
+      "fuente": "https://elbiografo.cl/",
+      "resumen": "Cine arte del barrio Lastarria, abierto desde 1987.",
+      "redes": {
+        "instagram": "https://www.instagram.com/cine_el_biografo",
+        "facebook": "https://www.facebook.com/CineElBiografo"
+      }
+    },
+    "node/1773388454": {
+      "entrada": "pagada",
+      "precio": "$6.000, miércoles $4.500, estudiantes y mayores $3.500",
+      "fuente": "https://normandie.cl/",
+      "resumen": "Cine arte en el centro de Santiago.",
+      "redes": {
+        "instagram": "https://www.instagram.com/cinenormandie",
+        "facebook": "https://www.facebook.com/CineNormandie",
+        "tiktok": "https://www.tiktok.com/@cinenormandie"
+      },
+      "fechas": {
+        "2026-12-24": "cerrado",
+        "2026-12-31": "cerrado",
+        "2027-01-01": "cerrado"
+      }
+    },
+    "node/11526117262": {
+      "redes": {
+        "instagram": "https://www.instagram.com/ilposto.cl",
+        "youtube": "https://www.youtube.com/channel/UC02Fqgo4OijlURp2hDRkzLw"
+      }
+    },
+    "node/11525650730": {
+      "redes": {
+        "instagram": "https://www.instagram.com/ilposto.cl",
+        "youtube": "https://www.youtube.com/channel/UC02Fqgo4OijlURp2hDRkzLw"
+      }
+    },
+    "way/297288263": {
+      "redes": {
+        "instagram": "https://www.instagram.com/CulturaProvidencia",
+        "facebook": "https://www.facebook.com/CulturaProvidencia",
+        "x": "https://x.com/CulturaProvi",
+        "youtube": "https://www.youtube.com/channel/UCEFgzF7dgdXgAdj806fslpQ",
+        "tiktok": "https://www.tiktok.com/@culturaprovi"
+      }
+    },
+    "way/111293916": {
+      "horario": "lun a dom 10:00-18:00",
+      "web": "https://villagrimaldi.cl/",
+      "fuente": "https://villagrimaldi.cl/visite-el-parque/",
+      "resumen": "Sitio de memoria en un antiguo centro de detención de la dictadura. Se recorre con audioguía gratis.",
+      "redes": {
+        "instagram": "https://www.instagram.com/villagrimaldi",
+        "facebook": "https://www.facebook.com/corpvillagrimaldi",
+        "x": "https://x.com/villa_grimaldi",
+        "youtube": "https://www.youtube.com/user/villagrimaldi"
+      }
+    },
+    "node/567262572": {
+      "resumen": "Teatro, música y transmisiones de ópera en una sala de Providencia, al lado del Metro.",
+      "entrada": "pagada",
+      "precio": "Depende de la función. Varias tienen entrada para estudiantes a $5.000",
+      "accesible": "si",
+      "fuente": "https://www.teatro-nescafe-delasartes.cl/toda-la-programacion/",
+      "web": "https://www.teatro-nescafe-delasartes.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatro_nescafe",
+        "facebook": "https://www.facebook.com/TeatroNESCAFE",
+        "x": "https://x.com/Teatro_NESCAFE",
+        "youtube": "https://www.youtube.com/user/teatronescafe"
+      }
+    },
+    "way/41690263": {
+      "resumen": "Recinto de conciertos en la calle San Diego. Su sitio web no está al día: mira sus redes.",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://www.teatrocaupolican.cl/",
+      "web": "https://www.teatrocaupolican.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatrocaupolican",
+        "facebook": "https://www.facebook.com/teatrocaupolican",
+        "x": "https://x.com/t_caupolican"
+      }
+    },
+    "node/1276874988": {
+      "resumen": "Teatro, conciertos y musicales en Apoquindo, a pasos de El Golf.",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "accesible": "si",
+      "mascotas": "no",
+      "nota": "Solo perros de asistencia con autorización",
+      "fuente": "https://tmlascondes.cl/accesibilidad/",
+      "web": "https://tmlascondes.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/tm_lascondes",
+        "facebook": "https://www.facebook.com/TMLasCondes",
+        "x": "https://x.com/tmlascondes",
+        "youtube": "https://www.youtube.com/user/teatrolascondes"
+      }
+    },
+    "node/13921573556": {
+      "nombre": "Teatro Mori Parque Arauco",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://teatromori.com/salas",
+      "web": "https://teatromori.com/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatromori",
+        "facebook": "https://www.facebook.com/MoriTeatro",
+        "x": "https://x.com/TeatroMori",
+        "youtube": "https://www.youtube.com/@TeatroMoriCL",
+        "tiktok": "https://www.tiktok.com/@teatromori"
+      }
+    },
+    "way/827249101": {
+      "nombre": "Teatro Mori Bellavista",
+      "resumen": "Teatro chileno en una sala de la calle Constitución.",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://teatromori.com/salas",
+      "web": "https://teatromori.com/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatromori",
+        "facebook": "https://www.facebook.com/MoriTeatro",
+        "x": "https://x.com/TeatroMori",
+        "youtube": "https://www.youtube.com/@TeatroMoriCL",
+        "tiktok": "https://www.tiktok.com/@teatromori"
+      }
+    },
+    "node/13799655605": {
+      "nombre": "Teatro Mori Vitacura",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://teatromori.com/salas",
+      "web": "https://teatromori.com/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatromori",
+        "facebook": "https://www.facebook.com/MoriTeatro",
+        "x": "https://x.com/TeatroMori",
+        "youtube": "https://www.youtube.com/@TeatroMoriCL",
+        "tiktok": "https://www.tiktok.com/@teatromori"
+      }
+    },
+    "node/10541864709": {
+      "resumen": "Comedia y teatro contemporáneo junto al río, en el barrio Bellavista.",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://teatromori.com/salas",
+      "web": "https://teatromori.com/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatromori",
+        "facebook": "https://www.facebook.com/MoriTeatro",
+        "x": "https://x.com/TeatroMori",
+        "youtube": "https://www.youtube.com/@TeatroMoriCL",
+        "tiktok": "https://www.tiktok.com/@teatromori"
+      }
+    },
+    "node/1829013921": {
+      "redes": {
+        "instagram": "https://www.instagram.com/factoria_italia",
+        "x": "https://x.com/Factoria_italia"
+      }
+    },
+    "way/827246268": {
+      "resumen": "La segunda sala del Teatro San Ginés, a pocos metros en la misma calle.",
+      "entrada": "pagada",
+      "precio": "Depende de la función",
+      "fuente": "https://www.sangines.cl/cartelera/",
+      "web": "https://www.sangines.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatrosangines",
+        "facebook": "https://www.facebook.com/sanginesteatro",
+        "tiktok": "https://www.tiktok.com/@teatrosangines"
+      }
+    },
+    "node/9913592069": {
+      "resumen": "Teatro en Bellavista, con obras para niños los sábados.",
+      "entrada": "pagada",
+      "precio": "Desde $8.000, según la función",
+      "fuente": "https://www.sangines.cl/cartelera/",
+      "web": "https://www.sangines.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/teatrosangines",
+        "facebook": "https://www.facebook.com/sanginesteatro",
+        "tiktok": "https://www.tiktok.com/@teatrosangines"
+      }
+    },
+    "way/1179893093": {
+      "web": "https://cineccc.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/cineccc"
+      }
+    },
+    "node/11526066536": {
+      "redes": {
+        "instagram": "https://www.instagram.com/coleccioncasa"
+      }
+    },
+    "node/10915419539": {
+      "redes": {
+        "instagram": "https://www.instagram.com/culturanunoa",
+        "facebook": "https://www.facebook.com/culturanunoa",
+        "x": "https://x.com/culturanunoa",
+        "youtube": "https://www.youtube.com/@culturanunoatv"
+      }
+    },
+    "node/10915419514": {
+      "redes": {
+        "instagram": "https://www.instagram.com/culturanunoa",
+        "facebook": "https://www.facebook.com/culturanunoa",
+        "x": "https://x.com/culturanunoa",
+        "youtube": "https://www.youtube.com/@culturanunoatv"
+      }
+    },
+    "way/1425948583": {
+      "redes": {
+        "instagram": "https://www.instagram.com/espaciolacochera",
+        "facebook": "https://www.facebook.com/espaciolacochera"
+      }
+    },
+    "way/1236670716": {
+      "redes": {
+        "instagram": "https://www.instagram.com/fundacionaliciavega",
+        "facebook": "https://www.facebook.com/fundacionaliciavega",
+        "youtube": "https://www.youtube.com/channel/UCiqKLTlx1S267d03EGF_KmA"
+      }
+    },
+    "node/4452319202": {
+      "redes": {
+        "instagram": "https://www.instagram.com/galeriacima",
+        "facebook": "https://www.facebook.com/GaleriaCIMA.cl",
+        "x": "https://x.com/galeriacima",
+        "youtube": "https://www.youtube.com/channel/UC4GOcOKkEefz5NamN4WyMFg"
+      }
+    },
+    "node/10962883556": {
+      "redes": {
+        "instagram": "https://www.instagram.com/galeria_gabriela_mistral",
+        "facebook": "https://www.facebook.com/galeriagabrielamistral",
+        "x": "https://x.com/galeriagm"
+      }
+    },
+    "node/12241449381": {
+      "horario": "lun a vie 11:00-14:00, 15:00-19:00",
+      "fuente": "https://flach.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/flachgaleria",
+        "facebook": "https://www.facebook.com/GaleriaFLACH",
+        "x": "https://x.com/FLACHgaleria",
+        "youtube": "https://www.youtube.com/channel/UCGZ_BxAy6UoJqd5NJqhCFyg"
+      }
+    },
+    "node/5244477825": {
+      "redes": {
+        "instagram": "https://www.instagram.com/institutofrances_chile",
+        "facebook": "https://www.facebook.com/institutofrances.cl",
+        "x": "https://x.com/institutfran",
+        "youtube": "https://www.youtube.com/channel/UCEdmLX5ArsUs_VIEtvp1Eyg"
+      }
+    },
+    "node/3801481997": {
+      "web": "https://www.museodominico.gob.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museohistoricodominico",
+        "facebook": "https://www.facebook.com/museohistoricodominico"
+      }
+    },
+    "node/10822849636": {
+      "web": "https://museojedimar.cl/",
+      "redes": {
+        "instagram": "https://www.instagram.com/museo_jedimar",
+        "facebook": "https://www.facebook.com/museojedimaroficial",
+        "youtube": "https://www.youtube.com/@museojedimar-chile"
+      }
+    },
+    "way/897353495": {
+      "redes": {
+        "facebook": "https://www.facebook.com/Sinamuarchi"
+      }
+    },
+    "node/6003266325": {},
+    "way/551922359": {
+      "web": null
+    },
+    "way/1214230416": {
+      "web": null
+    },
+    "node/12542607452": {
+      "web": null
+    },
+    "way/1174693287": {
+      "web": null
+    },
+    "node/12804438022": {
+      "web": null
+    },
+    "node/4020712726": {
+      "entrada": "gratis",
+      "precio": "El ciclo de diciembre es gratis, por orden de llegada",
+      "resumen": "La sala de cine de la Universidad Católica, en su centro de extensión de la Alameda.",
+      "web": "https://extension.uc.cl/cine-uc/cine-uc/",
+      "fuente": "https://extension.uc.cl/cartelera_cine/cine-y-literatura-vidas-escritas-vidas-filmadas/"
+    }
+  }
+}
