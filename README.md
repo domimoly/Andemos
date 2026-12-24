@@ -20,7 +20,7 @@ Un mapa que muestra qué museos, teatros, bibliotecas y centros culturales hay c
 
 </div>
 
-**Proyecto académico de datos** · 2026.
+**Proyecto personal de datos** · 2026.
 
 > Proyecto independiente. No es un sitio de Metro de Santiago ni tiene relación con la empresa. Los horarios y precios pueden cambiar: conviene confirmarlos en el sitio de cada lugar.
 
