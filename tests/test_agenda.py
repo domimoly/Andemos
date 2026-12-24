@@ -51,8 +51,12 @@ def test_cartelera_de_la_cineteca():
     def evento(nombre, inicio, texto):
         return "<script type=\"application/ld+json\">" + json.dumps({"@type": "Event", "name": nombre, "startDate": inicio, "url": "https://c.cl", "offers": {"price": "0"}, "description": texto}) + "</script>"
     pagina = "<html>" + evento("Una &amp; otra", "2026-12-09T14:30:00-03:00", "<p>Año: 2026Duración: 77 minPaís: ChileDirección: Ana PérezGénero: documental</p> Funciones Sábado 5 de diciembre | 20:00 horasMiércoles 9 de diciembre | 17:30 horas") \
+        + evento("Sombras", "2026-12-12T12:00:00-03:00", "<p>Director: Luis SotoEscritor: Eva RuizProductor: Leo Díaz</p>") \
+        + evento("Cortos", "2026-12-13T12:00:00-03:00", "<p>Dirección: " + "Ana, Luis, Eva, " * 10 + "</p>") \
         + evento("Lanzamiento", "2026-12-22T16:00:00-03:00", "Presentan el libro") + '<script type="application/ld+json">{"@type": "WebSite"}</script>'
-    primera, segunda = leer_cartelera(pagina)
+    primera, sombras, cortos, segunda = leer_cartelera(pagina)
+    assert (cortos["quien"], cortos["clase"]) == (None, "pelicula")
+    assert (sombras["quien"], sombras["clase"]) == ("Luis Soto", "pelicula")
     assert (primera["titulo"], primera["desde"], primera["hora"], primera["clase"], primera["quien"], primera["precio"], primera["dura"]) == (
         "Una & otra", "2026-12-09", "17:30", "documental", "Ana Pérez, 2026", "gratis", 77)
     assert (segunda["hora"], segunda["clase"]) == ("19:00", "visita")
@@ -64,7 +68,7 @@ DTSTART;TZID=America/Santiago:20270107T200000
 DTEND;TZID=America/Santiago:20270109T210000
 SUMMARY:Una obra\\, en dos
   actos
-DESCRIPTION:De jueves a sábado\\, 20:00 horas.\\nDirección Ana Pérez | Elenco Luis Soto
+DESCRIPTION:De jueves a sábado\\, 20:00 horas.\\nDirección\xa0Ana Pérez\xa0 | Elenco Luis Soto
 URL:https://teatro.cl/obra
 END:VEVENT
 BEGIN:VEVENT

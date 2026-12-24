@@ -87,11 +87,11 @@ def leer_cartelera(pagina):
         inicio = datetime.fromisoformat(e["startDate"])
         inicio = inicio.replace(tzinfo=None) - inicio.utcoffset()  # su sitio descuenta dos veces la diferencia horaria
         dicha = re.search(rf"\b{inicio.day} de {MESES[inicio.month - 1]} \| (\d\d?:\d\d) horas", texto)
-        director = re.search(r"(?:Dirección|Director): (.+?)(?= ?(?:Género|Gui[oó]n|Reparto|Funciones|Cámara|Año|Duración|País))", texto)
+        director = re.search(r"(?:Dirección|Director): (.{2,90}?)(?= ?(?:Género|Gui[oó]n|Escritor|Productor|Reparto|Funciones|Cámara|Año|Duración|País|Sinopsis|\.? *$))", texto)
         anio = re.search(r"Año: (\d{4})", texto)
         dura = re.search(r"Duración: (\d+)", texto)
         salida.append({"titulo": html.unescape(e["name"]), "quien": ", ".join(x[1] for x in (director, anio) if x) or None,
-                       "clase": "documental" if re.search("género: documental", texto, re.I) else "pelicula" if director else "visita",
+                       "clase": "documental" if re.search("género: documental", texto, re.I) else "pelicula" if re.search("Dirección:|Director:", texto) else "visita",
                        "desde": inicio.date().isoformat(), "hora": dicha[1] if dicha else inicio.strftime("%H:%M"),
                        "precio": "gratis" if str(e.get("offers", {}).get("price")) == "0" else None,
                        "familia": int("doblada" in texto.lower()), "enlace": e["url"], "dura": int(dura[1]) if dura else None})
@@ -113,7 +113,7 @@ def leer_calendario(texto, clase):
             campos.setdefault(clave, re.sub(r"\\([,;\\])", r"\1", valor.replace("\\n", "\n")).strip())
         if "DTSTART" not in campos or not campos.get("SUMMARY"):
             continue
-        inicio, detalle = leer_momento(campos["DTSTART"]), campos.get("DESCRIPTION", "")
+        inicio, detalle = leer_momento(campos["DTSTART"]), campos.get("DESCRIPTION", "").replace("\xa0", " ")
         fin, con_hora = leer_momento(campos.get("DTEND", campos["DTSTART"])), "T" in campos["DTSTART"]
         minutos = (fin.hour - inicio.hour) * 60 + fin.minute - inicio.minute
         if fin > inicio and (not con_hora or minutos < 0):  # termina pasada la medianoche o es de todo el día
