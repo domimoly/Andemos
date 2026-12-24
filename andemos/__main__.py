@@ -9,17 +9,20 @@ def main():
     ordenes = p.add_subparsers(dest="orden")
     abrir = ordenes.add_parser("abrir", help="abre la página (es lo que hace si no escribes nada)")
     abrir.add_argument("--puerto", type=int, default=5050)
-    ordenes.add_parser("extraer", help="vuelve a descargar los datos de OpenStreetMap y del Metro")
+    bajar = ordenes.add_parser("extraer", help="vuelve a descargar los datos de OpenStreetMap y del Metro")
+    bajar.add_argument("cuales", nargs="*", help="solo algunos, por ejemplo: cineteca calendarios")
     ordenes.add_parser("cargar", help="limpia los datos y rehace la base")
     ordenes.add_parser("revisar", help="dice qué actividades vencen y qué enlaces dejaron de abrir")
-    ordenes.add_parser("exportar", help="crea sitio/index.html, una copia que funciona sola")
+    copia = ordenes.add_parser("exportar", help="crea sitio/index.html, una copia que funciona sola")
+    copia.add_argument("--publica", action="store_true", help="sin el estado de la red, para subirla a internet")
     args = p.parse_args()
 
     if args.orden == "extraer":
         from andemos.extraer import extraer
         from andemos.mapa import guardar_mapa
-        extraer()
-        guardar_mapa()
+        extraer(args.cuales)
+        if not args.cuales:
+            guardar_mapa()
     db = conectar()
     pendiente = args.orden in ("extraer", "cargar") or not al_dia(db)
     db.close()
@@ -31,7 +34,7 @@ def main():
         mostrar(revisar(limpiar()))
     if args.orden == "exportar":
         from andemos.exportar import exportar
-        print("Listo:", exportar())
+        print("Listo:", exportar(publica=args.publica))
     if args.orden in (None, "abrir"):
         servir(getattr(args, "puerto", 5050))
 

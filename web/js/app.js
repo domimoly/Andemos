@@ -145,12 +145,22 @@ document.addEventListener('click', ev => {
   $('#red').setAttribute('aria-expanded', !detalle.hidden);
 });
 
+function avisarDemo() {  // una vez por visita, no en cada recarga
+  document.documentElement.classList.add('sin-red');
+  try {
+    if (sessionStorage.getItem('andemos-demo')) return;
+    sessionStorage.setItem('andemos-demo', '1');
+  } catch { /* sin almacenamiento se muestra siempre */ }
+  $('#demo').showModal();
+}
+
 async function iniciar() {
   const fijo = window.ANDEMOS;
   const pide = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.json(); };
   const [datos, fondo] = fijo ? [fijo.datos, fijo.mapa] : await Promise.all([pide('api/datos'), pide('mapa.json')]);
   preparar(datos);
-  if (fijo) red = { ...fijo.estado, fijo: true };
+  if (fijo?.estado) red = { ...fijo.estado, fijo: true };
+  if (fijo && !fijo.estado) avisarDemo();
   $('#elegir').innerHTML = '<button data-ir="">Toda la red</button>' + datos.lineas.map(l => `<button class="insignia" data-ir="linea/${l.id}" aria-label="${l.nombre}" style="${tinte(l.id)}">${l.id}</button>`).join('');
   dibujar(datos, fondo);
   ponerMia(estaciones[salida] ? salida : null);

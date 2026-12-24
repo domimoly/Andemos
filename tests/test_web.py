@@ -37,6 +37,8 @@ def test_la_copia_exportada_no_pide_nada_afuera(ruta, tmp_path, monkeypatch):
     assert "<script src=" not in html
     texto = html.split("window.ANDEMOS=")[1].split("</script>")[0]
     assert set(json.loads(texto)) == {"datos", "estado", "mapa", "calles"}
+    publica = modulo.exportar(tmp_path / "publica.html", publica=True).read_text(encoding="utf-8")
+    assert '"estado":null' in publica and (tmp_path / "portada.png").exists()
 
 
 def test_simplificar_y_comprimir():

@@ -5,6 +5,11 @@
 <title>Andemos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Museos, teatros, bibliotecas y centros culturales cerca de cada estación del Metro de Santiago.">
+<meta property="og:title" content="Andemos">
+<meta property="og:description" content="Descubre qué museos, teatros y panoramas tienes cerca de tu estación de Metro.">
+<meta property="og:image" content="https://domimoly.github.io/Andemos/portada.png">
+<meta property="og:url" content="https://domimoly.github.io/Andemos/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <link rel="stylesheet" href="estilo.css">
@@ -48,6 +53,11 @@
 <button class="acceso" id="acceso" aria-label="Accesibilidad" title="Accesibilidad"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.7"/><path d="M4.8 8.6 12 10l7.2-1.4M12 10v5M12 15l-3 6M12 15l3 6"/></svg></button>
 <dialog class="ficha" id="ficha" aria-label="Ficha del lugar"></dialog>
 <dialog class="ajustes" id="ajustes" aria-label="Accesibilidad"></dialog>
+<dialog class="ajustes demo" id="demo" aria-labelledby="titulo-demo">
+  <h2 id="titulo-demo">Esta es una versión de demostración</h2>
+  <p>Puedes usar todo Andemos, pero aquí <b>no se muestran las estaciones cerradas en vivo</b>. Antes de salir, revisa el estado de la red en <a href="https://www.metro.cl/" target="_blank" rel="noopener">metro.cl</a>.</p>
+  <form method="dialog"><button autofocus>Entendido</button></form>
+</dialog>
 <script src="leaflet/leaflet.js"></script>
 <script src="js/comun.js"></script>
 <script src="js/viaje.js"></script>
