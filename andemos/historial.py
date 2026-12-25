@@ -1,12 +1,14 @@
 """Recuerda las actividades que ya pasaron. Los sitios las borran, y sin esto no se podría comparar un mes con otro."""
 import csv
 import io
+import re
 from collections import Counter
 from datetime import date
 
 CAMPOS = ("id", "lugar", "clase", "titulo", "desde", "hasta")
 INICIO = "2026-12"  # antes de ese mes Andemos no existía
 ADELANTE = 5
+FORMULA = re.compile(r"[=+\-@\t\r]")  # Excel ejecuta las celdas que parten así; con un apóstrofo las muestra como texto
 
 
 def anotar(db, hoy=None):
@@ -24,14 +26,15 @@ def a_csv(filas):
     salida = io.StringIO()
     tabla = csv.DictWriter(salida, CAMPOS, delimiter=";", lineterminator="\n")
     tabla.writeheader()
-    tabla.writerows(filas)
+    tabla.writerows({k: f"'{v}" if FORMULA.match(str(v)) else v for k, v in f.items()} for f in filas)
     return "\ufeff" + salida.getvalue()
 
 
 def sumar(db, texto):
     """Agrega un historial guardado antes, sin tocar lo que ya se sabe."""
-    filas = csv.DictReader(io.StringIO(texto.lstrip("\ufeff")), delimiter=";")
-    db.executemany("INSERT OR IGNORE INTO historial VALUES (:id, :lugar, :clase, :titulo, :desde, :hasta)", list(filas))
+    filas = [{k: v[1:] if v and v[0] == "'" and FORMULA.match(v[1:]) else v for k, v in f.items()}
+             for f in csv.DictReader(io.StringIO(texto.lstrip("\ufeff")), delimiter=";")]
+    db.executemany("INSERT OR IGNORE INTO historial VALUES (:id, :lugar, :clase, :titulo, :desde, :hasta)", filas)
 
 
 def resumen(db, hoy=None):

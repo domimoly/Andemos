@@ -44,6 +44,17 @@ def test_el_historial_viaja_en_un_csv(db):
     assert historial.leer(db) == antes
 
 
+def test_excel_no_ejecuta_un_titulo(db):
+    db.execute("DELETE FROM historial")
+    poner(db, ('=HYPERLINK("https://malo.cl")', "2026-12-20", "2026-12-22"), ("-18 años", "2026-12-21", "2026-12-22"), ("'Tis", "2026-12-23", "2026-12-23"))
+    historial.anotar(db, "2026-12-25")
+    texto, antes = historial.a_csv(historial.leer(db)), historial.leer(db)
+    assert "'=HYPERLINK" in texto and "'-18 años" in texto
+    db.execute("DELETE FROM historial")
+    historial.sumar(db, texto)
+    assert historial.leer(db) == antes
+
+
 def test_un_aviso_no_se_repite():
     hechas = []
 

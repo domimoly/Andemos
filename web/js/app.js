@@ -10,17 +10,21 @@ function irA(destino, lugar) {
   location.hash = '/' + destino;
 }
 
+function leerRuta() {
+  try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+}
+
 function abrirRuta() {
-  const [ruta, lugar] = decodeURIComponent(location.hash.slice(1)).split('~'), [seccion, id, hasta] = ruta.split('/').filter(Boolean);
-  if (lugares[lugar]) abrirFicha(lugar);
+  const [ruta, lugar] = leerRuta().split('~'), [seccion, id, hasta] = ruta.split('/').filter(Boolean);
+  if (Object.hasOwn(lugares, lugar)) abrirFicha(lugar);
   else ficha.close();
   if (ruta === pintada) return;
   pintada = ruta;
   document.querySelectorAll('.marcado').forEach(x => x.classList.remove('marcado'));
   const antes = vista;
-  vista = { seccion: SECCIONES[seccion] || ['hoy', 'trayecto'].includes(seccion) ? seccion : 'mapa' };
-  if (seccion === 'estacion' && estaciones[id]) vista.estacion = id;
-  if (seccion === 'linea' && lineas[id]) vista.linea = id;
+  vista = { seccion: Object.hasOwn(SECCIONES, seccion) || ['hoy', 'trayecto'].includes(seccion) ? seccion : 'mapa' };
+  if (seccion === 'estacion' && Object.hasOwn(estaciones, id)) vista.estacion = id;
+  if (seccion === 'linea' && Object.hasOwn(lineas, id)) vista.linea = id;
   if (antes.estacion !== vista.estacion || antes.linea !== vista.linea) tipo = null;
 
   const enMapa = !SECCIONES[vista.seccion];

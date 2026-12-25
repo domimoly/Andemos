@@ -4,7 +4,7 @@ const abiertas = new Set();
 const DOBLE = trazo('<path d="M8 4.5v14.5M4.5 15.5 8 19l3.5-3.5M16 19.5V5M12.5 8.5 16 5l3.5 3.5"/>');
 
 function verTrayecto(desde, hasta) {
-  if (estaciones[desde] && estaciones[hasta]) trayecto = { desde, hasta };
+  if ([desde, hasta].every(id => Object.hasOwn(estaciones, id))) trayecto = { desde, hasta };
   trayecto.desde ??= salida ?? undefined;
   panel.innerHTML = `
     <header class="plan"><h2>Mi trayecto</h2><p class="largo">Lo que tienes en las estaciones por las que ya pasas.</p></header>

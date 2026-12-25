@@ -6,3 +6,6 @@ datos/andemos.db*
 datos/crudo/base.json
 datos/crudo/calles.json
 sitio/
+.env*
+*.pem
+*.key
