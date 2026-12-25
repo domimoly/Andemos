@@ -75,6 +75,7 @@ flowchart LR
     N[Carteleras de 7 lugares] -->|una vez al día| C
     F[datos/fichas.json] --> L
     A[datos/actividades.csv] --> L
+    S[datos/aprobados.csv] --> L
     C -->|limpiar| L[líneas, estaciones,<br>lugares y cercanías]
     L -->|cargar| B[(SQLite)]
     M[metro.cl] -->|cada 2 minutos| H[historial de estados]
@@ -203,6 +204,21 @@ Se abre en <http://localhost:5050>.
 | `precio`, `familia`, `enlace` | Lo que cuesta, «si» cuando es para niños y la página de donde salió |
 | `dura` | Los minutos que dura, si se sabe. Sirve para avisar si alcanzas a volver en Metro |
 
+### Sumar un lugar
+
+La sección Colabora tiene un formulario de cuatro preguntas para pedir que se sume un lugar: nombre, dirección, qué hacen y un contacto. Cada solicitud llega por correo con [Web3Forms](https://web3forms.com/) y no se publica sola. La sección aparece al poner la clave en `web/js/colabora.js`.
+
+Si se aprueba, el lugar se anota en `datos/aprobados.csv`, que también se abre con Excel. El contacto de quien escribió no se guarda ahí.
+
+| Columna | Qué va |
+| --- | --- |
+| `nombre`, `tipo` | El nombre y museo, galeria, teatro, centro, biblioteca, cine, anfiteatro o planetario |
+| `direccion`, `comuna` | La calle y el número, y la comuna |
+| `lat`, `lon` | El punto en el mapa, por ejemplo -33.4411 y -70.6502 |
+| `horario` | Si se sabe: «mar a sáb 10:00-18:00; dom 11:00-14:00» |
+| `entrada`, `accesible` | gratis, pagada o mixta, y si, no o parcial |
+| `web`, `resumen`, `revisado` | Su página, una frase y la fecha en que se confirmó |
+
 ### Sumar el calendario de un sitio
 
 Algunos teatros y centros culturales publican su programación en iCal, el formato para suscribirse desde el teléfono. Para que se lea sola, se agrega una fila en `datos/calendarios.csv` con el lugar, la clase y el enlace.
@@ -243,7 +259,7 @@ node --test tests/pagina.test.mjs
 
 ```
 andemos/   Extracción, limpieza, carteleras, base de datos, historial, estado de la red y servidor
-datos/     Datos crudos, fichas, actividades y correcciones
+datos/     Datos crudos, fichas, actividades, lugares aprobados y correcciones
 web/       La página: estilo, mapa, un archivo por vista en js/ y lo que la hace instalable en celular/
 tests/     Pruebas
 docs/      Imágenes de este documento
