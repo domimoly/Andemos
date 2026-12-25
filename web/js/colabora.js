@@ -1,5 +1,6 @@
 // La clave de Web3Forms, que manda cada solicitud al correo. Es pública. Sin ella la sección no se muestra.
 const BUZON = '191330a5-d285-42aa-bc51-615405526d30';
+const CORREO = 'contacto.andemos@gmail.com';
 const LARGOS = { nombre: 90, direccion: 150, cuentan: 1200, contacto: 120 };
 
 const esCorreo = t => /^\S+@\S+\.\S+$/.test(t);
@@ -22,6 +23,9 @@ const carta = p => ({
 });
 
 const todasLasLineas = () => `<div class="combinacion" aria-hidden="true">${Object.keys(lineas).map(l => `<i class="${l}" style="${tinte(l)}"></i>`).join('')}</div>`;
+
+const porCorreo = p => `mailto:${CORREO}?subject=${encodeURIComponent(`Sumar ${p.nombre}`)}&body=${encodeURIComponent(
+  `Lugar: ${p.nombre}\nDirección: ${p.direccion}\n\n${p.cuentan}\n\nContacto: ${p.contacto}`)}`;
 
 function verColabora() {
   const pregunta = (id, titulo, ayuda, control = 'input', mas = '', abajo = '') => `<div class="campo"><label for="p-${id}">${titulo}</label><small id="a-${id}">${ayuda}</small>
@@ -64,9 +68,10 @@ async function enviarPedido(ev) {
     if (!p.apodo) await mandar(carta(p));
     $('#pedir').innerHTML = '<p class="gracias" tabindex="-1"><b>¡Listo! Recibimos tu solicitud.</b> Te contactaremos si falta algo.</p>';
     $('.gracias').focus();
-  } catch {
+  } catch (e) {
     boton.disabled = false;
-    resultado.textContent = 'No se pudo enviar. Revisa tu conexión a internet y aprieta Enviar otra vez: lo que escribiste sigue aquí.';
+    resultado.innerHTML = `${e.message === '400' ? 'El filtro contra el spam no dejó pasar el mensaje. Cambia un poco el texto y prueba otra vez' : 'No se pudo enviar. Revisa tu conexión a internet y prueba otra vez'},
+      o <a href="${esc(porCorreo(p))}">mándalo por correo</a>. Lo que escribiste sigue aquí.`;
   }
 }
 

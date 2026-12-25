@@ -110,3 +110,11 @@ test('la solicitud lleva lo que se escribió y dónde buscarlo', () => {
   assert.equal(carta('22 345 6789').contacto, '22 345 6789');
   assert.equal(carta('22 345 6789').mapa, 'https://www.openstreetmap.org/search?query=Agustinas+1025%2C+Santiago');
 });
+
+test('si el formulario falla, el correo ya va escrito', () => {
+  const e = enero('12:00'), enlace = e(`porCorreo({ nombre: 'Sala & Café', direccion: 'Agustinas 1', cuentan: 'Teatro "chico"\\ny danza', contacto: '22 345 6789' })`);
+  const u = new URL(enlace);
+  assert.equal(u.protocol, 'mailto:');
+  assert.equal(u.searchParams.get('subject'), 'Sumar Sala & Café');
+  assert.match(u.searchParams.get('body'), /Dirección: Agustinas 1\n\nTeatro "chico"\ny danza\n\nContacto: 22 345 6789$/);
+});
