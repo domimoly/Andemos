@@ -70,7 +70,7 @@ svg.g { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 #vista-mapa.en-hoy { grid-template: minmax(0, 1fr) / minmax(340px, 440px) minmax(0, 1fr); }
 .en-hoy .busqueda { display: none; }
 .busqueda { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px 16px; padding: 10px 22px; border-bottom: 1px solid var(--raya); position: relative; z-index: 6; background: var(--papel); }
-.busqueda h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; margin-top: 3px; }
+.busqueda > label { font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; margin-top: 3px; }
 .elegir { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .elegir button { flex: none; min-height: 36px; }
 .elegir button:first-child { padding: 3px 12px 0; border-radius: 6px; font-weight: 600; }
@@ -402,9 +402,33 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
 .ajustes label b { display: block; }
 .ajustes label span { color: var(--suave); }
 .ajustes label b { color: var(--tinta); }
-.demo p { margin-top: 10px; }
-.demo a { color: inherit; font-weight: 700; }
-.demo button { width: 100%; min-height: 48px; margin-top: 18px; padding-top: 3px; border-radius: 9px; background: var(--marca); color: #fff; font-weight: 800; text-align: center; }
+.franja { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 10px 4px 22px; background: var(--hueco); border-bottom: 1px solid var(--raya); font-size: .9375rem; }
+.franja a { color: inherit; font-weight: 700; }
+.franja button { flex: none; width: 40px; height: 40px; display: grid; place-items: center; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.pedir { display: grid; gap: 34px; max-width: 640px; margin-top: 30px; }
+.pedir fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 18px; }
+.pedir legend { font-size: 1.375rem; font-weight: 800; padding: 0; margin-bottom: 14px; }
+.campo { display: grid; gap: 5px; justify-items: start; }
+.campo > label, .campo > b { font-weight: 700; }
+.campo small, #cerca-de { color: var(--suave); font-size: .9375rem; }
+.pedir input:not(.oculto), .pedir select { height: 48px; border: 1px solid light-dark(#6d767d, #7b8791); border-radius: 8px; padding: 3px 14px 0; background: light-dark(#fff, #14171a); color: inherit; }
+.campo > input, .campo > select { width: 100%; }
+.pedir [aria-invalid] { border-color: light-dark(#c70d17, #ff5a63); border-width: 2px; }
+.falla { color: light-dark(#b00b14, #ff8a90); font-weight: 600; font-size: .9375rem; }
+.donde-queda { width: 100%; height: 340px; border-radius: 10px; background: var(--tierra); }
+.alfiler { display: grid; place-items: center; }
+.alfiler svg.g { width: 38px; height: 38px; fill: var(--marca); stroke: #fff; stroke-width: 1.4; }
+.franja-horaria { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 6px; }
+.dias { display: flex; flex-wrap: wrap; gap: 6px; }
+.dias button { min-width: 46px; min-height: 42px; padding-top: 2px; text-align: center; border-radius: 21px; font-weight: 600; box-shadow: inset 0 0 0 1px light-dark(#6d767d, #7b8791); }
+.dias button[aria-pressed=true] { background: var(--tinta); color: var(--papel); }
+.enviar { min-height: 52px; padding: 3px 26px 0; justify-self: start; border-radius: 9px; background: var(--marca); color: #fff; font-weight: 800; }
+.enviar:disabled { opacity: .6; }
+.sumar { margin-top: 8px; }
+.gracias { font-size: 1.125rem; }
+.gracias b { display: block; font-size: 1.375rem; margin-bottom: 6px; }
 .ancho-total, .pares button { min-height: 46px; width: 100%; text-align: center; font-weight: 700; border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--tinta); }
 .ancho-total { margin-top: 16px; }
 .pares { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -442,7 +466,7 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
 
 @media (max-width: 1240px) {
   .busqueda { flex-wrap: wrap; }
-  .busqueda h1 { position: absolute; clip-path: inset(50%); }
+  .busqueda > label { position: absolute; clip-path: inset(50%); }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
@@ -482,7 +506,8 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
   .leyenda { left: 10px; right: 64px; bottom: 142px; width: fit-content; padding: 9px 12px 7px; }
   .cabeza { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; padding: 0 18px 8px; }
   .cabeza h2 { font-size: 1.5rem; }
-  .plan h2 { display: none; }
+  .plan h2 { position: absolute; clip-path: inset(50%); }
+  .menu .largo { display: none; }
   .plan { padding-top: 8px; }
   .plan p { grid-column: auto; margin: 0; }
   .plan button { grid-row: 1; grid-column: 2; }

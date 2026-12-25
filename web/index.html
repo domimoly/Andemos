@@ -24,14 +24,17 @@
     <a href="#/trayecto" data-seccion="trayecto">Mi trayecto</a>
     <a href="#/lugares" data-seccion="lugares">Lugares</a>
     <a href="#/datos" data-seccion="datos">Datos</a>
+    <a href="#/colabora" data-seccion="colabora" class="largo" hidden>Colabora</a>
   </nav>
   <button class="red nada" id="red" aria-expanded="false" aria-controls="detalle"><i></i><span>Consultando la red…</span></button>
   <a class="red a-metro" href="https://www.metro.cl/" target="_blank" rel="noopener"><span><em class="largo">Ver estado del Metro</em><em class="corto">Estado del Metro</em></span><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h9v9M18 6 6.5 17.5"/></svg></a>
   <div class="detalle" id="detalle" hidden></div>
 </header>
+<p class="franja" id="franja" hidden><span>Aquí no se ven las estaciones cerradas en vivo. Antes de salir, revísalas en <a href="https://www.metro.cl/" target="_blank" rel="noopener">metro.cl</a>.</span><button aria-label="Cerrar el aviso"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></p>
 <main id="vista-mapa">
+  <h1 class="oculto">Andemos, cultura a pasos del Metro</h1>
   <div class="busqueda">
-    <h1><label for="busca">Busca en el mapa</label></h1>
+    <label for="busca">Busca en el mapa</label>
     <div class="buscar">
       <input id="busca" type="search" placeholder="Estación o actividad" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugerencias">
       <div class="sugerencias" id="sugerencias" hidden></div>
@@ -55,11 +58,6 @@
 <button class="acceso" id="acceso" aria-label="Accesibilidad" title="Accesibilidad"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="1.7"/><path d="M4.8 8.6 12 10l7.2-1.4M12 10v5M12 15l-3 6M12 15l3 6"/></svg></button>
 <dialog class="ficha" id="ficha" aria-label="Ficha del lugar"></dialog>
 <dialog class="ajustes" id="ajustes" aria-label="Accesibilidad"></dialog>
-<dialog class="ajustes demo" id="demo" aria-labelledby="titulo-demo">
-  <h2 id="titulo-demo">Esta es una versión de demostración</h2>
-  <p>Puedes usar todo Andemos, pero aquí <b>no se muestran las estaciones cerradas en vivo</b>. Antes de salir, revisa el estado de la red en <a href="https://www.metro.cl/" target="_blank" rel="noopener">metro.cl</a>.</p>
-  <form method="dialog"><button autofocus>Entendido</button></form>
-</dialog>
 <script src="leaflet/leaflet.js"></script>
 <script src="js/comun.js"></script>
 <script src="js/viaje.js"></script>
@@ -70,6 +68,7 @@
 <script src="js/hoy.js"></script>
 <script src="js/trayecto.js"></script>
 <script src="js/paginas.js"></script>
+<script src="js/colabora.js"></script>
 <script src="js/accesibilidad.js"></script>
 <script src="js/app.js"></script>
 </body>

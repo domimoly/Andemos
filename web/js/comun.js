@@ -77,7 +77,8 @@ function deNoche(s) {
   return t >= CIERRA || t < enMinutos(IRRENUNCIABLES.includes(f.slice(5)) ? ABRE[7] : ABRE[semana(f)] ?? '06:00');
 }
 
-const enlace = (url, texto) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${texto}${AFUERA}</a>` : '';
+const esWeb = url => /^https?:\/\/[\w.-]+\.\w{2,}(\/|$|\?|#)/i.test(url ?? '');  // los datos vienen de otros sitios: un enlace con código no pasa
+const enlace = (url, texto) => esWeb(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${texto}${AFUERA}</a>` : '';
 function comoLlegar(l, e) {
   const desde = e ? `&origin=${e.lat},${e.lon}&travelmode=walking` : '&travelmode=transit';
   const url = `https://www.google.com/maps/dir/?api=1${desde}&destination=${l.lat},${l.lon}`;

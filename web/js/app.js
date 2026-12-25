@@ -1,4 +1,4 @@
-const SECCIONES = { lugares: verLugares, datos: verDatos, acerca: verAcerca };
+const SECCIONES = { lugares: verLugares, datos: verDatos, acerca: verAcerca, ...BUZON && { colabora: verColabora } };
 const enLinea = !!window.ANDEMOS && !window.ANDEMOS.estado;
 let porMarcar = null, pintada = null, instalar = null;
 
@@ -150,13 +150,14 @@ document.addEventListener('click', ev => {
   $('#red').setAttribute('aria-expanded', !detalle.hidden);
 });
 
-function avisarDemo() {  // una vez por visita, no en cada recarga
+function avisarSinRed() {
   document.documentElement.classList.add('sin-red');
-  try {
-    if (sessionStorage.getItem('andemos-demo')) return;
-    sessionStorage.setItem('andemos-demo', '1');
-  } catch { /* sin almacenamiento se muestra siempre */ }
-  $('#demo').showModal();
+  $('#franja').hidden = !!recordar('andemos-aviso');
+  $('#franja button').addEventListener('click', () => {
+    $('#franja').hidden = true;
+    anotar('andemos-aviso', 1);
+    mapa.invalidateSize({ pan: false });
+  });
 }
 
 async function iniciar() {
@@ -165,7 +166,8 @@ async function iniciar() {
   const [datos, fondo] = fijo ? [fijo.datos, fijo.mapa] : await Promise.all([pide('api/datos'), pide('mapa.json')]);
   preparar(datos);
   if (fijo?.estado) red = { ...fijo.estado, fijo: true };
-  if (enLinea) avisarDemo();
+  if (enLinea) avisarSinRed();
+  $('[data-seccion=colabora]').hidden = !BUZON;
   $('#elegir').innerHTML = '<button data-ir="">Toda la red</button>' + datos.lineas.map(l => `<button class="insignia" data-ir="linea/${l.id}" aria-label="${l.nombre}" style="${tinte(l.id)}">${l.id}</button>`).join('');
   dibujar(datos, fondo);
   ponerMia(estaciones[salida] ? salida : null);

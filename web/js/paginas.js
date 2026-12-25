@@ -1,7 +1,7 @@
 const pagina = $('#pagina');
 const barra = (ancho, c = 'var(--neutra)') => `<i class="barrita" style="--w:${ancho.toFixed(1)}%;--c:${c}"></i>`;
 
-const PIE = '<footer class="pie"><a href="#/acerca">Acerca de Andemos</a><p>Proyecto personal independiente, sin relación con Metro de Santiago.</p></footer>';
+const pie = () => `<footer class="pie"><a href="#/acerca">Acerca de Andemos</a>${BUZON ? '<a href="#/colabora">Sumar un lugar</a>' : ''}<p>Proyecto personal independiente, sin relación con Metro de Santiago.</p></footer>`;
 const filtro = { texto: '', tipo: '', linea: '', con: new Set() };
 const CON = {
   quiero: [MARCADOR, 'Quiero ir', quiereIr],
@@ -17,6 +17,7 @@ function verLugares() {
   pagina.innerHTML = `
     <div class="ancho">
       <h1>Lugares culturales</h1>
+      ${BUZON ? '<p class="sumar">¿Falta uno? <a href="#/colabora">Pide que lo sumemos</a></p>' : ''}
       <div class="ficha-filtros">
         <input id="texto" type="search" placeholder="Lugar, actividad o comuna" aria-label="Buscar en la lista" value="${esc(filtro.texto)}">
         <select id="de-tipo" aria-label="Tipo de lugar"><option value="">Todos los tipos</option>${Object.keys(TIPOS).map(t => `<option value="${t}" ${filtro.tipo === t ? 'selected' : ''}>${TIPOS[t][0]} (${cuantos(t)})</option>`).join('')}</select>
@@ -26,7 +27,7 @@ function verLugares() {
       <div class="con" id="con" role="group" aria-label="Mostrar solo">${chips.map(([k, [dibujo, nombre]]) => `<button data-con="${k}" aria-pressed="${filtro.con.has(k)}">${dibujo}${nombre}<em></em></button>`).join('')}${verMas(chips.length - 2)}</div>
       <p class="ojo-filtro" id="no-sabemos" hidden></p>
       <ul class="tabla" id="tabla"></ul>
-      ${PIE}
+      ${pie()}
     </div>`;
   const cambia = () => {
     Object.assign(filtro, { texto: $('#texto').value, tipo: $('#de-tipo').value, linea: $('#de-linea').value });
@@ -71,7 +72,7 @@ function pintarTabla() {
       <div class="donde">${e ? `<button data-ir="estacion/${e.id}" data-marca="${esc(l.id)}">${e.lineas.map(insignia).join('')}<span>${esc(e.nombre)}, ${c.min} min</span></button>` : '<span class="lejano">A más de 15 min del Metro</span>'}</div>
       <div class="enlaces"><button class="mas largo" data-ver="${esc(l.id)}">Ver ficha</button>${comoLlegar(l, e)}${filtro.con.has('quiero') && !quiero.includes(l.id) ? '' : botonGuardar(l)}</div>
     </li>`;
-  }).join('') + (resto && !q && conDatos.length ? `<li class="resto"><button data-todos>${todos ? 'Mostrar solo los que tienen información' : `Ver ${resto} más, de los que solo sabemos dónde están`}</button></li>` : '') || '<li class="vacio"><b>No encontré lugares con esos filtros.</b></li>';
+  }).join('') + (resto && !q && conDatos.length ? `<li class="resto"><button data-todos>${todos ? 'Mostrar solo los que tienen información' : `Ver ${resto} más, de los que solo sabemos dónde están`}</button></li>` : '') || '<li class="vacio"><b>No encontré lugares con esos filtros.</b>' + (BUZON ? '<a href="#/colabora">¿Falta uno? Súmalo</a>' : '') + '</li>';
 }
 
 const mesConAnio = m => { const t = enPalabras(`${m}-01`, { ...MES, year: 'numeric' }); return t[0].toUpperCase() + t.slice(1); };
@@ -108,7 +109,7 @@ function verDatos() {
         <section><h2>Lugares con más actividades</h2>${barras(conMas, conMas[0]?.[1])}<p>Desde diciembre de 2026. Cuentan los que publican su programación o se revisan a mano.</p></section>
         <section class="entera" id="cierres"><h2>Cierres de estaciones</h2><ul class="historial" id="historial"></ul></section>
       </div>
-      ${PIE}
+      ${pie()}
     </div>`;
   pintarHistorial();
 }

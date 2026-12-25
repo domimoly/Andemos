@@ -95,7 +95,7 @@ function abrirFicha(id) {
     </dl>
     ${loQueFalta(l)}
     <p class="enlaces">${comoLlegar(l, e)}${botonGuardar(l, null, true)}${porWhatsapp(l, null, l.horario, 'Compartir')}${enlace(l.web, 'Sitio web')}${enlace(l.wiki, 'Wikipedia')}</p>
-    ${l.redes ? `<p class="redes" aria-label="Redes sociales">${Object.entries(REDES).filter(([r]) => l.redes[r]).map(([r, nombre]) => `<a href="${esc(l.redes[r])}" target="_blank" rel="noopener"><i class="de-${r}"></i>${nombre}</a>`).join('')}</p>` : ''}
+    ${l.redes ? `<p class="redes" aria-label="Redes sociales">${Object.entries(REDES).filter(([r]) => esWeb(l.redes[r])).map(([r, nombre]) => `<a href="${esc(l.redes[r])}" target="_blank" rel="noopener"><i class="de-${r}"></i>${nombre}</a>`).join('')}</p>` : ''}
     ${conAgenda.length ? `<section class="agenda">
       <h3>Actividades</h3>
       <div class="meses" role="group" aria-label="Mes">${conAgenda.map(m => `<button data-mes="${m}">${enPalabras(m, { ...MES, month: 'short' }).replace('.', '')} <small>(${delMes(l, m).length})</small></button>`).join('')}</div>
