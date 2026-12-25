@@ -60,9 +60,9 @@ La versión en línea se puede **instalar en el celular** y abre sin internet co
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Cuántos lugares culturales están a 15 minutos o menos del Metro? | 302 de 421 |
-| ¿Qué estación tiene más? | Quinta Normal, con 22, si cada lugar se cuenta solo en la que le queda más cerca |
-| ¿Cuántas estaciones no tienen ninguno? | 32 de 126, casi todas fuera del centro |
+| ¿Cuántos lugares culturales están a 15 minutos o menos del Metro? | 256 de 337 |
+| ¿Qué estación tiene más? | Quinta Normal, con 21, si cada lugar se cuenta solo en la que le queda más cerca |
+| ¿Cuántas estaciones no tienen ninguno? | 39 de 126, casi todas fuera del centro |
 
 Contar todo lo que está a 15 minutos infla el centro, porque ahí un mismo lugar puede quedar cerca de 8 estaciones. Los 33 cines de cadena no se cuentan: tienen su propia cartelera y tapaban a los independientes. El conteo depende de lo que la comunidad ha registrado en OpenStreetMap, así que puede faltar algo.
 
@@ -87,7 +87,7 @@ flowchart LR
 | Paso | Qué hace | Dónde |
 |---|---|---|
 | Extraer | Descarga líneas, estaciones, lugares y calles de OpenStreetMap, y redes sociales de Wikidata | `extraer.py` |
-| Limpiar | Une los repetidos y descarta los que no tienen nombre o no están abiertos al público: de 515 registros quedan 421 | `limpiar.py` |
+| Limpiar | Une los repetidos y descarta los que no tienen nombre o no están abiertos al público: de 515 registros quedan 337. También saca los que no tienen dirección ni ningún dato con que comprobarlos | `limpiar.py` |
 | Completar | Suma lo confirmado en el sitio de cada lugar, con su fuente y la fecha en que se revisó | `datos/fichas.json` |
 | Programar | Reúne las actividades anotadas a mano con las que se leen solas del sitio de cada lugar, sin repetirlas. El sitio manda en las fechas, las horas y el precio; lo anotado aporta lo que ahí no sale, como el director o la duración | `agenda.py` y `carteleras.py` |
 | Calcular | Mide la distancia a cada estación y convierte horarios como «mar a vie 10:00-18:00» en una fila por día | `limpiar.py` |
@@ -183,6 +183,7 @@ Se abre en <http://localhost:5050>.
 |---|---|
 | `python -m andemos` | Abre el mapa |
 | `python -m andemos extraer` | Vuelve a descargar los datos. Con nombres descarga solo algunos: `extraer cineteca calendarios carteleras` |
+| `python -m andemos extraer --diarias` | Lee solo lo que cambia todos los días: carteleras y calendarios |
 | `python -m andemos cargar` | Limpia los datos y rehace la base |
 | `python -m andemos revisar` | Dice qué lugares se quedan sin actividades, cuáles conviene completar, qué fichas están viejas y qué enlaces ya no abren |
 | `python -m andemos exportar` | Crea una copia en un solo archivo HTML, con el último estado guardado. Con `--publica` va sin el estado, para subirla a internet |
@@ -221,12 +222,22 @@ Los que no lo tienen se leen de su página en `andemos/carteleras.py`: el GAM, e
 
 ## Pruebas
 
-Son 79, en pytest. Revisan que cada estación quede sobre su línea, que no haya lugares repetidos, que los horarios, los calendarios y las carteleras se lean bien, que cada actividad tenga fechas válidas y fuente, que el historial no se pierda y que los cierres y las reaperturas se anoten bien.
+Son 95: 86 en pytest para los datos y 9 en Node para la página. Las de pytest revisan que cada estación quede sobre su línea, que no haya lugares repetidos, que los horarios, los calendarios y las carteleras se lean bien, que cada actividad tenga fechas válidas y fuente, que el historial no se pierda y que los cierres y las reaperturas se anoten bien.
+
+Las de Node revisan lo que decide la página: si un lugar está abierto, qué alcanzas a ver hoy, los transbordos y la vuelta en Metro.
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 python -m pytest
+node --test tests/pagina.test.mjs
 ```
+
+## Seguridad
+
+- La página solo puede ejecutar su propio código. Los textos que vienen de otros sitios se muestran como texto, y un enlace que no sea una dirección web se descarta.
+- No usa cookies, anuncios ni contadores. Lo que guardas queda en tu navegador, y tu ubicación no sale de ahí.
+- En GitHub Actions cada tarea tiene solo el permiso que usa, y las acciones están fijas en una versión exacta. La que lee otros sitios no puede publicar ni escribir en el repositorio.
+- Las respuestas de otros sitios tienen un tamaño máximo, y si una falla se conserva lo último que se leyó.
 
 ## Estructura
 
