@@ -206,7 +206,7 @@ Se abre en <http://localhost:5050>.
 
 ### Sumar un lugar
 
-La sección Colabora tiene un formulario de cuatro preguntas para pedir que se sume un lugar: nombre, dirección, qué hacen y un contacto. Cada solicitud llega por correo con [Web3Forms](https://web3forms.com/) y no se publica sola. La sección aparece al poner la clave en `web/js/colabora.js`.
+La sección Colabora tiene un formulario de cuatro preguntas para pedir que se sume un lugar: nombre, dirección, qué hacen y un contacto. Cada solicitud llega por correo con [Web3Forms](https://web3forms.com/) y no se publica sola. La clave está en `web/js/colabora.js` y es pública; si se deja en `null`, la sección no se muestra.
 
 Si se aprueba, el lugar se anota en `datos/aprobados.csv`, que también se abre con Excel. El contacto de quien escribió no se guarda ahí.
 
@@ -252,6 +252,7 @@ node --test tests/pagina.test.mjs
 
 - La página solo puede ejecutar su propio código. Los textos que vienen de otros sitios se muestran como texto, y un enlace que no sea una dirección web se descarta.
 - No usa cookies, anuncios ni contadores. Lo que guardas queda en tu navegador, y tu ubicación no sale de ahí.
+- De lo que escribes en la página solo se envía la solicitud de Colabora, y solo al apretar «Enviar». Web3Forms borra su copia después de 7 días.
 - En GitHub Actions cada tarea tiene solo el permiso que usa, y las acciones están fijas en una versión exacta. La que lee otros sitios no puede publicar ni escribir en el repositorio.
 - Las respuestas de otros sitios tienen un tamaño máximo, y si una falla se conserva lo último que se leyó.
 
