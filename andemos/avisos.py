@@ -12,7 +12,7 @@ def gh(*orden):
 def avisar(titulo, texto=None, gh=gh):
     abiertos = json.loads(gh("issue", "list", "--state", "open", "--limit", "100", "--json", "number,title"))
     numero = next((str(i["number"]) for i in abiertos if i["title"] == titulo), None)
-    cuerpo = f"```\n{texto}\n```" if texto else None
+    cuerpo = "```\n" + texto.replace("```", "'''") + "\n```" if texto else None
     if texto and numero:
         gh("issue", "edit", numero, "--body", cuerpo)
     elif texto:

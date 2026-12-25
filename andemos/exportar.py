@@ -1,5 +1,6 @@
 """Crea una copia de la página en un solo archivo, con los datos adentro y el último estado guardado."""
 import base64
+import hashlib
 import json
 import re
 import shutil
@@ -8,9 +9,16 @@ import urllib.error
 
 from andemos import historial
 from andemos.base import conectar, datos
-from andemos.config import PAGINA, RAIZ, WEB
+from andemos.config import PAGINA, RAIZ, REGLAS, WEB
 from andemos.estado import resumen
 from andemos.extraer import pedir_texto
+
+
+def permisos(html):
+    """La página solo puede ejecutar su propio código: si algo ajeno se cuela en los datos, el navegador lo bloquea."""
+    huellas = " ".join(f"'sha256-{base64.b64encode(hashlib.sha256(g.encode()).digest()).decode()}'"
+                       for g in re.findall(r"<script>(.*?)</script>", html, re.S))
+    return html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{REGLAS.format(codigo=huellas)}">', 1)
 
 
 def sumar_historial(db, pedir):
@@ -60,7 +68,7 @@ def exportar(destino=None, publica=False, pedir=pedir_texto):
     if publica:
         html = html.replace("</head>", '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icono-192.png">\n</head>', 1)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(html, encoding="utf-8")
+    destino.write_text(permisos(html), encoding="utf-8", newline="\n")
     if publica:
         shutil.copy(RAIZ / "docs" / "red.png", destino.parent / "portada.png")
         shutil.copytree(WEB / "celular", destino.parent, dirs_exist_ok=True)

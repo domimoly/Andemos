@@ -1,4 +1,7 @@
+import base64
+import hashlib
 import json
+import re
 import sqlite3
 import urllib.error
 
@@ -40,6 +43,21 @@ def test_la_copia_exportada_no_pide_nada_afuera(ruta, tmp_path, monkeypatch):
     assert "<script src=" not in html
     texto = html.split("window.ANDEMOS=")[1].split("</script>")[0]
     assert set(json.loads(texto)) == {"datos", "estado", "mapa", "calles", "leido"}
+
+
+def test_la_pagina_solo_ejecuta_su_propio_codigo(ruta, tmp_path, monkeypatch):
+    conectar = modulo.conectar
+    monkeypatch.setattr(modulo, "conectar", lambda: conectar(ruta))
+    html = modulo.exportar(tmp_path / "copia.html").read_text(encoding="utf-8")
+    reglas = re.search(r'Content-Security-Policy" content="(.*?)"', html)[1]
+    permitido = re.search(r"script-src (.*?);", reglas)[1]
+    guiones = re.findall(r"<script>(.*?)</script>", html, re.S)
+    assert len(guiones) > 10 and "unsafe" not in permitido
+    for g in guiones:
+        assert base64.b64encode(hashlib.sha256(g.encode()).digest()).decode() in permitido
+    assert html.index("Content-Security-Policy") < html.index("<script>")
+    respuesta = crear(ruta).test_client().get("/")
+    assert "script-src 'self'" in respuesta.headers["Content-Security-Policy"] and respuesta.headers["X-Content-Type-Options"] == "nosniff"
 
 
 def test_la_version_en_linea_conserva_el_historial(ruta, tmp_path, monkeypatch):

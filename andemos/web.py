@@ -1,7 +1,7 @@
 from flask import Flask, jsonify
 
 from andemos.base import conectar, datos
-from andemos.config import WEB
+from andemos.config import REGLAS, WEB
 from andemos.estado import resumen
 
 
@@ -16,6 +16,13 @@ def crear(ruta=None):
             return jsonify(consulta(db))
         finally:
             db.close()
+
+    @app.after_request
+    def proteger(respuesta):
+        respuesta.headers["Content-Security-Policy"] = REGLAS.format(codigo="'self'") + "; frame-ancestors 'none'"
+        respuesta.headers["X-Content-Type-Options"] = "nosniff"
+        respuesta.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        return respuesta
 
     @app.get("/")
     def inicio():
