@@ -138,7 +138,7 @@ Se abre en <http://localhost:5050>.
 | `python -m andemos revisar` | Dice qué fichas están viejas y qué enlaces ya no abren |
 | `python -m andemos exportar` | Crea una copia en un solo archivo HTML |
 
-Las 96 pruebas (87 de los datos y 9 de la página) se corren así:
+Las 97 pruebas (87 de los datos y 10 de la página) se corren así:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
