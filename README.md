@@ -50,9 +50,11 @@ Santiago tiene una oferta cultural grande, pero hay que entrar a varias páginas
 
 <p align="center"><img src="docs/ficha.png" alt="Ficha del Museo Nacional de Bellas Artes" width="380"></p>
 
-**Datos.** Las estaciones con más lugares, las que no tienen ninguno, los lugares por línea y por tipo, y los cierres registrados.
+**Datos.** Las estaciones con más lugares, las que no tienen ninguno, los lugares por línea y por tipo, cuántas actividades hay cada mes, qué lugares tienen más y los cierres registrados.
 
-Las actividades se guardan en **Quiero ir**, se envían por WhatsApp y se agregan a Google Calendar, sin crear una cuenta. Todas las vistas tienen un menú de accesibilidad con tamaño de texto, fondo claro, más contraste, lectura más fácil y lectura en voz alta.
+Las actividades se guardan en **Quiero ir**, se envían por WhatsApp y se agregan a Google Calendar, sin crear una cuenta. Todas las vistas tienen un menú de accesibilidad con tamaño de texto, fondo claro, más contraste, lectura más fácil y lectura en voz alta. Cada ficha tiene un enlace para **sugerir un dato** que falte o haya cambiado.
+
+La versión en línea se puede **instalar en el celular** y abre sin internet con la última cartelera que se leyó, para usarla también dentro del Metro.
 
 ## Qué muestran los datos
 
@@ -70,13 +72,15 @@ Contar todo lo que está a 15 minutos infla el centro, porque ahí un mismo luga
 flowchart LR
     O[OpenStreetMap] -->|extraer| C[datos/crudo]
     K[Wikidata] -->|extraer| C
-    N[Cineteca y Teatro UC] -->|una vez al día| C
+    N[Carteleras de 7 lugares] -->|una vez al día| C
     F[datos/fichas.json] --> L
     A[datos/actividades.csv] --> L
     C -->|limpiar| L[líneas, estaciones,<br>lugares y cercanías]
     L -->|cargar| B[(SQLite)]
     M[metro.cl] -->|cada 2 minutos| H[historial de estados]
     H --> B
+    L -->|lo que ya pasó| I[historial de actividades]
+    I --> B
     B --> W[Flask] --> P[Mapa]
 ```
 
@@ -85,15 +89,18 @@ flowchart LR
 | Extraer | Descarga líneas, estaciones, lugares y calles de OpenStreetMap, y redes sociales de Wikidata | `extraer.py` |
 | Limpiar | Une los repetidos y descarta los que no tienen nombre o no están abiertos al público: de 515 registros quedan 421 | `limpiar.py` |
 | Completar | Suma lo confirmado en el sitio de cada lugar, con su fuente y la fecha en que se revisó | `datos/fichas.json` |
-| Programar | Reúne las actividades anotadas a mano y las que la Cineteca y el Teatro UC publican como datos | `agenda.py` |
+| Programar | Reúne las actividades anotadas a mano con las que se leen solas del sitio de cada lugar, sin repetirlas. El sitio manda en las fechas, las horas y el precio; lo anotado aporta lo que ahí no sale, como el director o la duración | `agenda.py` y `carteleras.py` |
 | Calcular | Mide la distancia a cada estación y convierte horarios como «mar a vie 10:00-18:00» en una fila por día | `limpiar.py` |
 | Cargar | Reemplaza los datos en una sola transacción, sin tocar el historial | `base.py` |
-| Vigilar | Guarda una fila solo cuando una estación cambia de estado, y así arma un registro propio de cierres | `estado.py` |
+| Vigilar | Guarda una fila solo cuando una estación cambia de estado, y así arma un registro propio de cierres. Si una reabre mientras Andemos está apagado, lo dice en vez de inventar la hora | `estado.py` |
+| Recordar | Conserva las actividades que ya pasaron, porque los sitios las borran, para comparar un mes con otro | `historial.py` |
 
-- Las carteleras se vuelven a leer una vez al día. Si un sitio no responde, se conserva lo último que se leyó.
+- Las carteleras se vuelven a leer una vez al día. Si un sitio no responde o cambia su página, se conserva lo último que se leyó y se abre un aviso en los issues, que se cierra solo cuando vuelve a funcionar.
 - Una fila mala en la tabla de actividades se avisa en la terminal y no bota las demás.
 - El mapa, la letra y los datos vienen incluidos: solo el estado de la red y las carteleras necesitan internet.
-- La versión en línea es una demostración en GitHub Pages. GitHub Actions corre las pruebas, lee las carteleras y la rehace una vez al día. Como ahí no hay servidor, no muestra las estaciones cerradas.
+- La versión en línea es una demostración en GitHub Pages. GitHub Actions corre las pruebas, lee las carteleras y la rehace una vez al día. Como ahí no hay servidor, no muestra las estaciones cerradas y enlaza a metro.cl.
+- Los lunes, GitHub Actions corre `revisar` y deja en un issue lo que hay que poner al día.
+- El historial de actividades de la versión en línea se publica en [historial.csv](https://domimoly.github.io/Andemos/historial.csv) y crece con cada actualización.
 
 ## Modelo de datos
 
@@ -108,6 +115,7 @@ erDiagram
     LUGAR ||--o{ APERTURA : "abre los"
     LUGAR ||--o{ EXCEPCION : "cambia el"
     ESTACION ||--o{ ESTADO : cambia
+    LUGAR ||--o{ HISTORIAL : "tuvo antes"
     LINEA ||--o{ TRAZO : "se dibuja con"
     ESTACION { text id PK
         text nombre
@@ -150,7 +158,14 @@ erDiagram
         text estacion
         int abierta
         int desde
-        int hasta }
+        int hasta
+        int cortado }
+    HISTORIAL { text id
+        text lugar
+        text clase
+        text titulo
+        text desde
+        text hasta }
 ```
 
 ## Cómo probarlo
@@ -167,9 +182,9 @@ Se abre en <http://localhost:5050>.
 | Comando | Qué hace |
 |---|---|
 | `python -m andemos` | Abre el mapa |
-| `python -m andemos extraer` | Vuelve a descargar los datos. Con nombres descarga solo algunos: `extraer cineteca calendarios` |
+| `python -m andemos extraer` | Vuelve a descargar los datos. Con nombres descarga solo algunos: `extraer cineteca calendarios carteleras` |
 | `python -m andemos cargar` | Limpia los datos y rehace la base |
-| `python -m andemos revisar` | Dice qué lugares se quedan sin actividades, qué fichas están viejas y qué enlaces ya no abren |
+| `python -m andemos revisar` | Dice qué lugares se quedan sin actividades, cuáles conviene completar, qué fichas están viejas y qué enlaces ya no abren |
 | `python -m andemos exportar` | Crea una copia en un solo archivo HTML, con el último estado guardado. Con `--publica` va sin el estado, para subirla a internet |
 
 ### Anotar una actividad
@@ -191,18 +206,22 @@ Se abre en <http://localhost:5050>.
 
 Algunos teatros y centros culturales publican su programación en iCal, el formato para suscribirse desde el teléfono. Para que se lea sola, se agrega una fila en `datos/calendarios.csv` con el lugar, la clase y el enlace.
 
+Los que no lo tienen se leen de su página en `andemos/carteleras.py`: el GAM, el Normandie, el Teatro Municipal de Santiago, el Nescafé de las Artes y el San Ginés. Solo se toma el título, la fecha, la hora, el precio y el enlace. Si uno rediseña su sitio, hay que ajustar su función.
+
 ## Límites
 
 - Los minutos a pie son aproximados: distancia en línea recta más un 30 %, a 80 metros por minuto.
 - Los viajes en Metro se comparan con 2 minutos por estación y 5 por transbordo. No considera la espera ni las rutas expresas.
 - Para la vuelta se usa el [horario del Metro](https://www.metro.cl/el-viaje/horarios-y-tarifas), que cierra a las 23:00. No considera las noches en que se extiende.
 - El estado de la red sale del mismo archivo que usa la página del Metro. No es un servicio oficial para terceros y podría cambiar.
+- El San Ginés publica solo la próxima fecha de cada obra y sin la hora, así que sus funciones también se anotan a mano.
+- GitHub pausa la actualización diaria si el repositorio pasa 60 días sin cambios. Se reactiva en la pestaña Actions, y mientras tanto la página avisa de cuándo es la cartelera.
 - Solo algunos lugares tienen ficha completa, porque se revisan a mano. Los horarios sin revisar vienen de OpenStreetMap y pueden estar desactualizados.
 - En los feriados irrenunciables se asume que todo cierra, salvo que haya una función anotada.
 
 ## Pruebas
 
-Son 56, en pytest. Revisan que cada estación quede sobre su línea, que no haya lugares repetidos, que los horarios y los calendarios se lean bien, que cada actividad tenga fechas válidas y fuente, y que los cierres y las reaperturas se anoten bien.
+Son 79, en pytest. Revisan que cada estación quede sobre su línea, que no haya lugares repetidos, que los horarios, los calendarios y las carteleras se lean bien, que cada actividad tenga fechas válidas y fuente, que el historial no se pierda y que los cierres y las reaperturas se anoten bien.
 
 ```powershell
 python -m pip install -r requirements-dev.txt
@@ -212,9 +231,9 @@ python -m pytest
 ## Estructura
 
 ```
-andemos/   Extracción, limpieza, base de datos, estado de la red y servidor
+andemos/   Extracción, limpieza, carteleras, base de datos, historial, estado de la red y servidor
 datos/     Datos crudos, fichas, actividades y correcciones
-web/       La página: estilo, mapa y un archivo por vista en js/
+web/       La página: estilo, mapa, un archivo por vista en js/ y lo que la hace instalable en celular/
 tests/     Pruebas
 docs/      Imágenes de este documento
 ```
@@ -226,7 +245,7 @@ docs/      Imágenes de este documento
 | Mapa, estaciones y lugares | © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL |
 | Redes sociales | [Wikidata](https://www.wikidata.org/), CC0, y el sitio de cada lugar |
 | Entradas y actividades | El sitio de cada lugar, enlazado en su ficha |
-| Funciones que se leen solas | [Cineteca Nacional](https://cinetecanacional.gob.cl/cartelera/) y [Teatro UC](https://teatrouc.uc.cl/eventos/) |
+| Funciones que se leen solas | [Cineteca Nacional](https://cinetecanacional.gob.cl/cartelera/), [Teatro UC](https://teatrouc.uc.cl/eventos/), [GAM](https://gam.cl/es/calendario/), [Normandie](https://normandie.cl/cartelera/), [Teatro Municipal de Santiago](https://municipal.cl/espectaculos/), [Nescafé de las Artes](https://www.teatro-nescafe-delasartes.cl/toda-la-programacion/) y [San Ginés](https://www.sangines.cl/cartelera/) |
 | Estado de la red | [metro.cl](https://www.metro.cl/) |
 | Íconos de redes y WhatsApp | [Simple Icons](https://simpleicons.org/), sin modificar. Cada logo es una marca de su empresa |
 | Mapa interactivo y letra | [Leaflet](https://leafletjs.com/), [Overpass](https://overpassfont.org/) y [Outfit](https://fonts.google.com/specimen/Outfit) |
