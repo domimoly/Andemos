@@ -5,8 +5,10 @@ import time
 
 from andemos.base import conectar
 from andemos.config import CRUDO, METRO
-from andemos.extraer import extraer, pedir
+from andemos.extraer import DIARIAS, extraer, pedir
 from andemos.limpiar import ALIAS, plano
+
+PAUSA = 600  # si pasó más que esto desde la última consulta, Andemos estuvo cerrado
 
 
 def leer_red(red):
@@ -22,6 +24,8 @@ def leer_red(red):
 
 def guardar(db, red, ahora=None):
     ahora = ahora or int(time.time())
+    ultima = db.execute("SELECT momento FROM consulta").fetchone()
+    cortado = ultima is not None and ahora - ultima["momento"] > PAUSA
     actual = {(f["linea"], f["estacion"]): f for f in db.execute("SELECT * FROM estado WHERE hasta IS NULL")}
     cambios = 0
     with db:
@@ -30,7 +34,7 @@ def guardar(db, red, ahora=None):
             if antes and (antes["abierta"], antes["detalle"]) == (int(abierta), detalle):
                 continue
             if antes:
-                db.execute("UPDATE estado SET hasta = ? WHERE id = ?", (ahora, antes["id"]))
+                db.execute("UPDATE estado SET hasta = ?, cortado = ? WHERE id = ?", (ultima["momento"] if cortado else ahora, int(cortado), antes["id"]))
                 cambios += 1
             db.execute("INSERT INTO estado (linea, estacion, abierta, detalle, desde) VALUES (?, ?, ?, ?, ?)",
                        (linea, estacion, int(abierta), detalle, ahora))
@@ -41,7 +45,7 @@ def guardar(db, red, ahora=None):
 def resumen(db):
     consulta = db.execute("SELECT momento FROM consulta").fetchone()
     cerradas = db.execute("SELECT linea, estacion, detalle, desde FROM estado WHERE hasta IS NULL AND NOT abierta")
-    historial = db.execute("SELECT linea, estacion, detalle, desde, hasta FROM estado WHERE NOT abierta "
+    historial = db.execute("SELECT linea, estacion, detalle, desde, hasta, cortado FROM estado WHERE NOT abierta "
                            "ORDER BY desde DESC LIMIT 30")
     return {"consultado": consulta["momento"] if consulta else None, "cerradas": [dict(f) for f in cerradas],
             "historial": [dict(f) for f in historial]}
@@ -67,7 +71,7 @@ def refrescar(preparar, cada=86400):
     """Una vez al día vuelve a leer las carteleras que se publican como datos y rehace la base."""
     def ciclo():
         while True:
-            for nombre in ("cineteca", "calendarios"):
+            for nombre in DIARIAS:
                 if time.time() - (CRUDO / f"{nombre}.json").stat().st_mtime < cada:
                     continue
                 try:

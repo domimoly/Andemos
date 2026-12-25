@@ -40,3 +40,11 @@ def test_rehacer_el_mapa_no_borra_el_historial(db, red, limpio):
     cargar(db, limpio)
     assert resumen(db)["cerradas"][0]["estacion"] == "manquehue"
     assert db.execute("SELECT COUNT(*) FROM estacion").fetchone()[0] == 126
+
+
+def test_si_reabre_con_andemos_apagado_no_se_inventa_la_hora(db, red):
+    guardar(db, cerrar(red, "l1", "Manquehue"), 1000)
+    guardar(db, cerrar(red, "l1", "Manquehue"), 1120)
+    guardar(db, red, 80000)
+    h = resumen(db)["historial"][0]
+    assert (h["desde"], h["hasta"], h["cortado"]) == (1000, 1120, 1)
