@@ -3,6 +3,7 @@ import hashlib
 import sqlite3
 import time
 
+from andemos import historial
 from andemos.config import BASE, RAIZ
 
 VERSION = 6
@@ -33,7 +34,9 @@ CREATE TABLE IF NOT EXISTS comuna (nombre TEXT PRIMARY KEY, lat REAL NOT NULL, l
 CREATE TABLE IF NOT EXISTS carga (id INTEGER PRIMARY KEY, momento INTEGER NOT NULL, crudos INTEGER, sin_nombre INTEGER,
   privados INTEGER, quitados INTEGER, cadenas INTEGER, repetidos INTEGER, finales INTEGER, huella TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS estado (id INTEGER PRIMARY KEY, linea TEXT NOT NULL, estacion TEXT NOT NULL,
-  abierta INTEGER NOT NULL, detalle TEXT, desde INTEGER NOT NULL, hasta INTEGER);
+  abierta INTEGER NOT NULL, detalle TEXT, desde INTEGER NOT NULL, hasta INTEGER, cortado INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS historial (id TEXT NOT NULL, lugar TEXT NOT NULL, clase TEXT NOT NULL, titulo TEXT NOT NULL,
+  desde TEXT NOT NULL, hasta TEXT NOT NULL, PRIMARY KEY (id, titulo, desde));
 CREATE TABLE IF NOT EXISTS consulta (id INTEGER PRIMARY KEY CHECK (id = 1), momento INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS estado_actual ON estado (hasta, linea, estacion);
 """
@@ -48,6 +51,8 @@ def conectar(ruta=None):
             db.execute(f"DROP TABLE IF EXISTS {tabla}")
         db.execute(f"PRAGMA user_version = {VERSION}")
     db.executescript(ESQUEMA)
+    if "cortado" not in [c["name"] for c in db.execute("PRAGMA table_info(estado)")]:
+        db.execute("ALTER TABLE estado ADD COLUMN cortado INTEGER NOT NULL DEFAULT 0")
     return db
 
 
@@ -67,7 +72,7 @@ def al_dia(db):
 
 
 def cargar(db, d):
-    """Reemplaza los datos del mapa en una sola transacción. El historial de estados no se toca."""
+    """Reemplaza los datos del mapa en una sola transacción. El historial no se borra."""
     with db:
         for tabla in DEL_MAPA:
             db.execute(f"DELETE FROM {tabla}")
@@ -89,6 +94,7 @@ def cargar(db, d):
                        [(l["id"], fecha, *(horas[0] if horas else (None, None))) for l in d["lugares"] for fecha, horas in l["fechas"].items()])
         db.executemany("INSERT INTO actividad (lugar, clase, titulo, quien, desde, hasta, dias, hora, precio, familia, enlace, dura) VALUES "
                        "(:lugar, :clase, :titulo, :quien, :desde, :hasta, :dias, :hora, :precio, :familia, :enlace, :dura)", d["actividades"])
+        historial.anotar(db)
         db.executemany("INSERT INTO cercania VALUES (?, ?, ?, ?)", d["cercanias"])
         db.executemany("INSERT INTO comuna VALUES (:nombre, :lat, :lon)", d["comunas"])
         db.execute("INSERT INTO carga (momento, crudos, sin_nombre, privados, quitados, cadenas, repetidos, finales, huella) "
@@ -129,4 +135,5 @@ def datos(db):
         agenda = filas_de(l["id"])
         if agenda:
             l["actividades"] = agenda
-    return {"lineas": lineas, "estaciones": estaciones, "lugares": lugares, "comunas": filas("SELECT * FROM comuna")}
+    return {"lineas": lineas, "estaciones": estaciones, "lugares": lugares, "comunas": filas("SELECT * FROM comuna"),
+            "historial": historial.resumen(db)}
