@@ -1,5 +1,5 @@
 // La clave de Web3Forms, que manda cada solicitud al correo. Es pública. Sin ella la sección no se muestra.
-const BUZON = null;
+const BUZON = '191330a5-d285-42aa-bc51-615405526d30';
 const LARGOS = { nombre: 90, direccion: 150, cuentan: 1200, contacto: 120 };
 
 const esCorreo = t => /^\S+@\S+\.\S+$/.test(t);
