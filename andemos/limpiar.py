@@ -8,7 +8,7 @@ from collections import Counter
 from andemos.agenda import CINETECA, con_lugar, leer_actividades, plano, turnos
 from andemos.carteleras import juntar
 from andemos.config import CRUDO, DESVIO, METROS_POR_MINUTO, MINUTOS_MAX, RAIZ, REDES
-from andemos.solicitudes import como_lugar
+from andemos.solicitudes import como_lugar, leer_aprobados
 
 ALIAS = {"U.L.A.": "Unión Latinoamericana", "Pdte. Pedro Aguirre Cerda": "Presidente Pedro Aguirre Cerda",
          "Simón Bolivar": "Simón Bolívar"}
@@ -198,9 +198,9 @@ def completar(lugares, fichas, wikidata):
         l["turnos"] = turnos(l["horario"])
 
 
-def sumar_solicitudes(lugares, fichas, solicitudes):
-    """Los aprobados que ya estaban en el mapa no se repiten: solo completan su ficha si no tenía una."""
-    for s in solicitudes:
+def sumar_aprobados(lugares, fichas, aprobados):
+    """Los que ya estaban en el mapa no se repiten: solo completan su ficha si no tenía una."""
+    for s in aprobados:
         lugar, ficha = como_lugar(s)
         igual = next((l for l in lugares if mismos(l, lugar)), None)
         if igual is None:
@@ -250,12 +250,13 @@ def limpiar():
     trazar_lineas(lineas, estaciones, leer("lineas"))
     lugares, cuenta = limpiar_lugares(leer("lugares"), correcciones)
     fichas = json.loads((RAIZ / "datos" / "fichas.json").read_text(encoding="utf-8"))
-    if (CRUDO / "solicitudes.json").exists():
-        sumar_solicitudes(lugares, fichas, leer("solicitudes")["lugares"])
+    aprobados, sin_leer = leer_aprobados(RAIZ / "datos" / "aprobados.csv")
+    sumar_aprobados(lugares, fichas, aprobados)
     completar(lugares, fichas, leer("wikidata"))
     for l in lugares:
         l["web"] = enlace(l["web"])
-    anotadas, filas_malas = leer_actividades(RAIZ / "datos" / "actividades.csv", lugares)
+    anotadas, mal_anotadas = leer_actividades(RAIZ / "datos" / "actividades.csv", lugares)
+    filas_malas = [f"actividades.csv, {f}" for f in mal_anotadas] + [f"aprobados.csv, {f}" for f in sin_leer]
     leidas = []
     for nombre, funciones in {CINETECA: leer("cineteca"), **leer("calendarios")}.items():
         leidas += con_lugar(funciones, nombre, lugares)

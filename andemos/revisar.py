@@ -53,7 +53,7 @@ def mostrar(r):
         for f in filas:
             print("  " + f)
     print(f"{r['vigentes']} actividades vigentes")
-    lista("Filas con problemas en actividades.csv", r["filas"])
+    lista("Filas con problemas en las tablas", r["filas"])
     lista("Lugares que se quedan sin actividades en 14 días", [f"{n} (hasta el {f[8:]}-{f[5:7]})" for n, f in r["por_vencer"]])
     lista("Lugares cerca del Metro sin horario ni entrada, y su sitio para completarlos", [f"{n}, a {m} min: {url}" for n, m, url in r["vacios"]])
     lista(f"Fichas con más de {VIEJA} días sin revisar", r["viejas"])

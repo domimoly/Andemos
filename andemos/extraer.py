@@ -7,10 +7,9 @@ from datetime import date
 
 from andemos.agenda import leer_calendario, leer_cartelera, leer_tabla
 from andemos.carteleras import SITIOS
-from andemos.config import AGENTE, CAJA, CARTELERA, CONSULTAS, CRUDO, METRO, OVERPASS, PROPIEDADES, RAIZ, SOLICITUDES, WIKIDATA
-from andemos.solicitudes import leer_solicitudes
+from andemos.config import AGENTE, CAJA, CARTELERA, CONSULTAS, CRUDO, METRO, OVERPASS, PROPIEDADES, RAIZ, WIKIDATA
 
-DIARIAS = ("calendarios", "cineteca", "carteleras") + (("solicitudes",) if SOLICITUDES else ())
+DIARIAS = ("calendarios", "cineteca", "carteleras")
 TOPE = 20_000_000  # ninguna de estas páginas pesa tanto: si llega algo así, no se lee
 fallas = []
 
@@ -88,16 +87,6 @@ def pedir_carteleras(pedir=pedir_texto, hoy=None):
     return salida
 
 
-def pedir_solicitudes(pedir=pedir_texto):
-    texto = pedir(SOLICITUDES)
-    if "Nombre del lugar" not in texto:
-        raise ValueError("no es la planilla de solicitudes")
-    buenas, malas = leer_solicitudes(texto)
-    for problema in malas:
-        print(f"solicitudes, {problema}")
-    return {"lugares": buenas}
-
-
 def extraer(nombres=None):
     CRUDO.mkdir(parents=True, exist_ok=True)
     for nombre in nombres or [*CONSULTAS, "wikidata", *DIARIAS, "estado"]:
@@ -111,8 +100,6 @@ def extraer(nombres=None):
             datos = pedir_calendarios()
         elif nombre == "carteleras":
             datos = pedir_carteleras()
-        elif nombre == "solicitudes":
-            datos = pedir_solicitudes()
         else:
             datos = pedir(OVERPASS, {"data": f"[out:json][timeout:180][bbox:{CAJA}];{CONSULTAS[nombre]}"}, 200)
             time.sleep(5)  # Overpass es un servicio gratuito y compartido

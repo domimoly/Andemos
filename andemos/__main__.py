@@ -54,7 +54,7 @@ def preparar():
     from andemos.limpiar import limpiar
     d = limpiar()
     for problema in d["filas_malas"]:
-        print(f"actividades.csv, {problema}")
+        print(problema)
     db = conectar()
     cargar(db, d)
     db.close()
