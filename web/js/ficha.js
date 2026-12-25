@@ -54,6 +54,8 @@ function loQueFalta(l) {
   return `<p class="falta">${faltan.length === 4 ? `Todavía no tenemos información de este lugar, solo dónde está. ${donde}` : `Falta confirmar ${enumerar(faltan)}.`}</p>`;
 }
 
+const sugerirDato = l => enlace(`https://github.com/domimoly/Andemos/issues/new?${new URLSearchParams({ template: 'dato.yml', title: `Dato de ${l.nombre}`, lugar: l.nombre })}`, 'Sugerir un dato');
+
 function proxima(l, a) {  // la próxima función con hora, para llevarla al calendario
   for (let f = a.desde > hoy() ? a.desde : hoy(), i = 0; f <= a.hasta && i < 60; f = sumar(f, 1), i++) {
     const [primera] = horasDe(l, a, f);
@@ -99,7 +101,7 @@ function abrirFicha(id) {
       <div class="meses" role="group" aria-label="Mes">${conAgenda.map(m => `<button data-mes="${m}">${enPalabras(m, { ...MES, month: 'short' }).replace('.', '')} <small>(${delMes(l, m).length})</small></button>`).join('')}</div>
       <ul id="del-mes"></ul>
     </section>` : ''}
-    ${l.revisado ? `<p class="fuente">Revisado el ${enPalabras(l.revisado)}. ${l.fuente ? enlace(l.fuente, 'Ver la fuente') : ''}</p>` : ''}`;
+    <p class="fuente">${l.revisado ? `Revisado el ${enPalabras(l.revisado)}. ${l.fuente ? enlace(l.fuente, 'Ver la fuente') : ''}<br>` : ''}¿Falta algo o cambió? ${sugerirDato(l)}</p>`;
   pintarMes();
   if (!ficha.open) ficha.showModal();
   ficha.scrollTop = 0;

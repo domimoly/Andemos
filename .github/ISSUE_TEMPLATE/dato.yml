@@ -1,0 +1,41 @@
+name: Sugerir un dato
+description: Un horario, un precio, una actividad o un lugar que falta o que cambió
+title: "Dato de "
+labels: [dato]
+body:
+  - type: input
+    id: lugar
+    attributes:
+      label: Lugar
+      placeholder: Museo Nacional de Bellas Artes
+    validations:
+      required: true
+  - type: dropdown
+    id: tema
+    attributes:
+      label: ¿Qué falta o cambió?
+      multiple: true
+      options:
+        - Horario
+        - Entrada
+        - Acceso en silla de ruedas
+        - Mascotas
+        - Actividad
+        - Sitio web o redes
+        - El lugar no está en el mapa
+        - El lugar cerró
+    validations:
+      required: true
+  - type: textarea
+    id: dato
+    attributes:
+      label: Cuéntanos el dato
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: ¿De dónde salió?
+      description: Un enlace o «fui al lugar». Los datos se confirman antes de agregarlos.
+    validations:
+      required: true

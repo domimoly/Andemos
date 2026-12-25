@@ -32,7 +32,7 @@ const MARCADOR = trazo('<path d="M7 4.5h10v15.5l-5-4.2-5 4.2z"/>');
 const NOTA = trazo('<path d="M9.5 17.5V5.5l9-1.5v12"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="16" r="2.5"/>');
 const AFUERA = trazo('<path d="M9 6h9v9M18 6 6.5 17.5"/>');
 
-let lineas, estaciones, lugares, red = null;
+let lineas, estaciones, lugares, historial, red = null;
 let vista = { seccion: 'mapa' }, minutos = 15, tipo = null, todos = false;
 const sabemos = l => l.resumen || l.horario || l.redes || l.actividades || l.gratis !== undefined || l.accesible !== undefined;
 
@@ -40,6 +40,7 @@ function preparar(datos) {
   lineas = Object.fromEntries(datos.lineas.map(l => [l.id, l]));
   estaciones = Object.fromEntries(datos.estaciones.map(e => [e.id, e]));
   lugares = Object.fromEntries(datos.lugares.map(l => [l.id, l]));
+  historial = datos.historial;
   for (const l of datos.lugares) l.cercanas = [];
   for (const e of datos.estaciones) for (const [lugar, metros, min] of e.cerca) lugares[lugar].cercanas.push({ lugar, estacion: e.id, metros, min });
   for (const l of datos.lugares) l.cerca = masCercana(l.id);

@@ -45,7 +45,7 @@ function sugerir(f, linea, soloGratis) {
   const orden = lineas[linea]?.estaciones, grupos = Object.fromEntries(GRUPOS.map(([g]) => [g, []])), usados = new Set();
   const cerca = Object.values(lugares).map(l => [l, bajada(l, orden)]).filter(([, c]) => c), demora = c => c.viaje ? c.viaje.t + c.min : 0;
   const todas = cerca.flatMap(([l, c]) => (l.actividades ?? []).filter(a => !soloGratis || esGratis(l, a)).map(a => ({ l, c, a, horas: horasDe(l, a, f, demora(c)) }))).filter(x => x.horas.length);
-  const grupoDe = ({ a }) => CINE.includes(a.clase) ? 'cine' : a.familia && a.clase !== 'exposicion' ? 'ninos' : ESCENA.includes(a.clase) ? 'escena' : a.hasta <= sumar(f, 10) ? 'ultimas' : a.clase !== 'exposicion' ? 'otras' : a.desde >= sumar(f, -60) ? 'recientes' : null;
+  const grupoDe = ({ a }) => CINE.includes(a.clase) ? 'cine' : a.familia && a.clase !== 'exposicion' ? 'ninos' : ESCENA.includes(a.clase) ? 'escena' : a.clase !== 'exposicion' ? 'otras' : a.hasta <= sumar(f, 10) ? 'ultimas' : a.desde >= sumar(f, -60) ? 'recientes' : null;
   for (const x of todas) {
     const g = grupoDe(x);
     if (g) { grupos[g].push(x); usados.add(x.l.id); }
@@ -123,6 +123,11 @@ function bloque(f, visibles) {
   return temas && (aviso ? `<li class="aviso">${aviso}</li>` : '') + temas;
 }
 
+function avisoVieja() {  // sin internet, o si la página dejó de actualizarse, la cartelera puede ser de hace días
+  const leido = window.ANDEMOS?.leido;
+  return leido && Date.now() / 1000 - leido > 3 * 86400 ? `<li class="aviso">Esta cartelera se leyó el ${enPalabras(diaDe(new Date(leido * 1000)))}. Puede faltar algo nuevo.</li>` : '';
+}
+
 const POCAS = 4;  // con menos ideas que estas para hoy, también se muestran las de mañana
 
 function pintarPlan() {
@@ -133,7 +138,7 @@ function pintarPlan() {
   const cuerpo = bloque(f, visibles), acotado = plan.linea || plan.gratis;
   const siguiente = esHoy && visibles.length < POCAS ? bloque(sumar(f, 1), visibles) : '';
   const nada = `<li class="vacio"><b>${esHoy && ahora() > '17' ? 'Por hoy ya no queda nada' : 'No tenemos nada anotado para este día'}${acotado ? ' con esos filtros' : ''}.</b>${siguiente ? '' : acotado ? '<button data-soltar>Quitar los filtros</button>' : `<button data-dia="${sumar(f, 1)}">Ver el día siguiente</button>`}</li>`;
-  const todo = (cuerpo || nada) + (siguiente && `<li class="otro-dia"><b>Mañana</b><span>${largo(sumar(f, 1))}</span></li>${siguiente}`);
+  const todo = avisoVieja() + (cuerpo || nada) + (siguiente && `<li class="otro-dia"><b>Mañana</b><span>${largo(sumar(f, 1))}</span></li>${siguiente}`);
   if (todo === plan.pintado && $('#lista').children.length) return;
   plan.pintado = todo;
   document.querySelectorAll('.marcado').forEach(x => x.classList.remove('marcado'));

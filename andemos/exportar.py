@@ -3,17 +3,37 @@ import base64
 import json
 import re
 import shutil
+import time
+import urllib.error
 
+from andemos import historial
 from andemos.base import conectar, datos
-from andemos.config import RAIZ, WEB
+from andemos.config import PAGINA, RAIZ, WEB
 from andemos.estado import resumen
+from andemos.extraer import pedir_texto
 
 
-def exportar(destino=None, publica=False):
+def sumar_historial(db, pedir):
+    """La página en línea no tiene base de datos: su historial viaja con ella y se vuelve a bajar antes de rehacerla."""
+    try:
+        texto = pedir(PAGINA + "historial.csv")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:  # si no se puede bajar es mejor no publicar que perderlo
+            raise
+        return
+    with db:
+        historial.sumar(db, texto)
+        historial.anotar(db)
+
+
+def exportar(destino=None, publica=False, pedir=pedir_texto):
     """La versión pública va sin el estado de la red: en un sitio sin servidor quedaría detenido en el tiempo."""
     destino = destino or RAIZ / "sitio" / "index.html"
     db = conectar()
-    contenido = {"datos": datos(db), "estado": None if publica else resumen(db)}
+    if publica:
+        sumar_historial(db, pedir)
+    contenido = {"datos": datos(db), "estado": None if publica else resumen(db), "leido": int(time.time())}
+    pasadas = historial.leer(db)
     db.close()
     for nombre in ("mapa", "calles"):
         contenido[nombre] = json.loads((WEB / f"{nombre}.json").read_text(encoding="utf-8"))
@@ -37,8 +57,12 @@ def exportar(destino=None, publica=False):
         html = html.replace(antes, despues)
     html = re.sub(r'<script src="([^"]+)"></script>', lambda m: f"<script>{leer(m[1])}</script>", html)
     html = html.replace("<script>", f"<script>window.ANDEMOS={texto}</script>\n<script>", 1)
+    if publica:
+        html = html.replace("</head>", '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icono-192.png">\n</head>', 1)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(html, encoding="utf-8")
     if publica:
         shutil.copy(RAIZ / "docs" / "red.png", destino.parent / "portada.png")
+        shutil.copytree(WEB / "celular", destino.parent, dirs_exist_ok=True)
+        (destino.parent / "historial.csv").write_text(historial.a_csv(pasadas), encoding="utf-8")
     return destino

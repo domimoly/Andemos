@@ -1,5 +1,8 @@
 import json
 import sqlite3
+import urllib.error
+
+import pytest
 
 from andemos import exportar as modulo
 from andemos.base import al_dia, cargar, conectar
@@ -36,9 +39,26 @@ def test_la_copia_exportada_no_pide_nada_afuera(ruta, tmp_path, monkeypatch):
     assert "url(fuentes/" not in html and "url(redes/" not in html
     assert "<script src=" not in html
     texto = html.split("window.ANDEMOS=")[1].split("</script>")[0]
-    assert set(json.loads(texto)) == {"datos", "estado", "mapa", "calles"}
-    publica = modulo.exportar(tmp_path / "publica.html", publica=True).read_text(encoding="utf-8")
-    assert '"estado":null' in publica and (tmp_path / "portada.png").exists()
+    assert set(json.loads(texto)) == {"datos", "estado", "mapa", "calles", "leido"}
+
+
+def test_la_version_en_linea_conserva_el_historial(ruta, tmp_path, monkeypatch):
+    conectar = modulo.conectar
+    monkeypatch.setattr(modulo, "conectar", lambda: conectar(ruta))
+
+    def primera_vez(url):
+        raise urllib.error.HTTPError(url, 404, "no existe", {}, None)
+    publica = modulo.exportar(tmp_path / "sitio" / "index.html", True, primera_vez).read_text(encoding="utf-8")
+    assert '"estado":null' in publica and 'rel="manifest"' in publica
+    assert {"portada.png", "manifest.webmanifest", "sw.js", "icono-192.png", "historial.csv"} <= {a.name for a in (tmp_path / "sitio").iterdir()}
+    antigua = "id;lugar;clase;titulo;desde;hasta\nx;Museo;exposicion;Ya terminó;2026-12-01;2026-12-02\n"
+    modulo.exportar(tmp_path / "sitio" / "index.html", True, lambda url: antigua)
+    assert "Ya terminó" in (tmp_path / "sitio" / "historial.csv").read_text(encoding="utf-8")
+
+    def sin_conexion(url):
+        raise urllib.error.HTTPError(url, 503, "caído", {}, None)
+    with pytest.raises(urllib.error.HTTPError):
+        modulo.exportar(tmp_path / "sitio" / "index.html", True, sin_conexion)
 
 
 def test_simplificar_y_comprimir():

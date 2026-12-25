@@ -1,5 +1,9 @@
 const SECCIONES = { lugares: verLugares, datos: verDatos, acerca: verAcerca };
-let porMarcar = null, pintada = null;
+const enLinea = !!window.ANDEMOS && !window.ANDEMOS.estado;
+let porMarcar = null, pintada = null, instalar = null;
+
+addEventListener('beforeinstallprompt', ev => { instalar = ev; });
+if (enLinea && location.protocol !== 'file:') navigator.serviceWorker?.register('sw.js');
 
 function irA(destino, lugar) {
   if (lugar) porMarcar = lugar;
@@ -139,6 +143,7 @@ document.addEventListener('click', ev => {
   if (f) { desdeAqui = true; buscada = f.dataset.actividad || null; location.hash = `${location.hash.slice(1).split('~')[0] || '/'}~${f.dataset.ver}`; }
   const g = ev.target.closest('[data-guarda]');
   if (g) guardar(g.dataset.guarda);
+  if (ev.target.closest('[data-instalar]')) instalar.prompt();
   ev.target.closest('[data-otras]')?.parentElement.classList.add('todas');
   if (ev.target.closest('#red')) detalle.hidden = !detalle.hidden;
   else if (!ev.target.closest('#detalle') || b) detalle.hidden = true;
@@ -160,7 +165,7 @@ async function iniciar() {
   const [datos, fondo] = fijo ? [fijo.datos, fijo.mapa] : await Promise.all([pide('api/datos'), pide('mapa.json')]);
   preparar(datos);
   if (fijo?.estado) red = { ...fijo.estado, fijo: true };
-  if (fijo && !fijo.estado) avisarDemo();
+  if (enLinea) avisarDemo();
   $('#elegir').innerHTML = '<button data-ir="">Toda la red</button>' + datos.lineas.map(l => `<button class="insignia" data-ir="linea/${l.id}" aria-label="${l.nombre}" style="${tinte(l.id)}">${l.id}</button>`).join('');
   dibujar(datos, fondo);
   ponerMia(estaciones[salida] ? salida : null);

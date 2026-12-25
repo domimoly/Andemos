@@ -9,6 +9,7 @@ AGENTE = "andemos/1.0 (proyecto personal)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 METRO = "https://www.metro.cl/api/estadoRedDetalle.php"
+PAGINA = "https://domimoly.github.io/Andemos/"
 CARTELERA = "https://cinetecanacional.gob.cl/cartelera/"
 
 CAJA = "-33.75,-70.90,-33.25,-70.40"
