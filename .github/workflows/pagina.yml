@@ -11,6 +11,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: pagina
@@ -22,6 +23,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.publicar.outputs.page_url }}
+    env:
+      TZ: America/Santiago
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -30,7 +33,15 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
       - name: Leer las carteleras del día
-        run: python -m andemos extraer calendarios cineteca
+        id: leer
+        shell: bash
+        run: python -m andemos extraer calendarios cineteca carteleras 2>&1 | tee lectura.txt
+        continue-on-error: true
+      - name: Avisar si una cartelera no se pudo leer
+        shell: bash
+        run: python -m andemos.avisos "Hay carteleras que no se pudieron leer" ${{ steps.leer.outcome == 'failure' && 'lectura.txt' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         continue-on-error: true
       - run: python -m andemos exportar --publica
       - uses: actions/upload-pages-artifact@v5
