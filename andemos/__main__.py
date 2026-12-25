@@ -11,6 +11,7 @@ def main():
     abrir.add_argument("--puerto", type=int, default=5050)
     bajar = ordenes.add_parser("extraer", help="vuelve a descargar los datos de OpenStreetMap y del Metro")
     bajar.add_argument("cuales", nargs="*", help="solo algunos, por ejemplo: cineteca calendarios carteleras")
+    bajar.add_argument("--diarias", action="store_true", help="solo lo que cambia todos los días: carteleras y calendarios")
     ordenes.add_parser("cargar", help="limpia los datos y rehace la base")
     ordenes.add_parser("revisar", help="dice qué actividades vencen y qué enlaces dejaron de abrir")
     copia = ordenes.add_parser("exportar", help="crea sitio/index.html, una copia que funciona sola")
@@ -18,8 +19,10 @@ def main():
     args = p.parse_args()
 
     if args.orden == "extraer":
-        from andemos.extraer import avisar, extraer, fallas
+        from andemos.extraer import DIARIAS, avisar, extraer, fallas
         from andemos.mapa import guardar_mapa
+        if args.diarias:
+            args.cuales = DIARIAS
         for nombre in args.cuales or [None]:
             try:
                 extraer([nombre] if nombre else None)
@@ -57,7 +60,7 @@ def preparar():
     db.close()
     c = d["cuenta"]
     print(f"{c['crudos']} lugares leídos: {c['sin_nombre']} sin nombre, {c['privados']} privados, {c['quitados']} que no "
-          f"corresponden, {c['cadenas']} cines de cadena y {c['repetidos']} repetidos. Quedan {c['finales']}.")
+          f"corresponden, {c['cadenas']} cines de cadena, {c['repetidos']} repetidos y {c['sin_datos']} sin ningún dato. Quedan {c['finales']}.")
 
 
 def servir(puerto):

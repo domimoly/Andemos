@@ -8,6 +8,7 @@ from collections import Counter
 from andemos.agenda import CINETECA, con_lugar, leer_actividades, plano, turnos
 from andemos.carteleras import juntar
 from andemos.config import CRUDO, DESVIO, METROS_POR_MINUTO, MINUTOS_MAX, RAIZ, REDES
+from andemos.solicitudes import como_lugar
 
 ALIAS = {"U.L.A.": "Unión Latinoamericana", "Pdte. Pedro Aguirre Cerda": "Presidente Pedro Aguirre Cerda",
          "Simón Bolivar": "Simón Bolívar"}
@@ -186,7 +187,7 @@ def completar(lugares, fichas, wikidata):
         l["redes"].update(f.get("redes", {}))
         l["cerrado"], l["familia"] = int(f.get("cerrado", False)), int(f.get("familia", False))
         l["fechas"] = {fecha: [tuple(t.split("-")) for t in horas.split(", ")] if horas != "cerrado" else [] for fecha, horas in f.get("fechas", {}).items()}
-        l["revisado"] = fichas["revisado"]
+        l["revisado"] = f.get("revisado", fichas["revisado"])
         if "entrada" in f:
             l["gratis"] = {"gratis": 1, "pagada": 0, "mixta": 2}[f["entrada"]]
         if "mascotas" in f:
@@ -195,6 +196,23 @@ def completar(lugares, fichas, wikidata):
             l["accesible"] = {"no": 0, "si": 1, "parcial": 2}[f["accesible"]]
     for l in lugares:
         l["turnos"] = turnos(l["horario"])
+
+
+def sumar_solicitudes(lugares, fichas, solicitudes):
+    """Los aprobados que ya estaban en el mapa no se repiten: solo completan su ficha si no tenía una."""
+    for s in solicitudes:
+        lugar, ficha = como_lugar(s)
+        igual = next((l for l in lugares if mismos(l, lugar)), None)
+        if igual is None:
+            lugares.append(lugar)
+        fichas["lugares"].setdefault((igual or lugar)["id"], ficha)
+
+
+def con_lo_minimo(lugares, actividades):
+    """Un lugar se muestra si se sabe su dirección o algún dato con que comprobarlo. Con solo un punto en el mapa no basta."""
+    con_agenda = {a["lugar"] for a in actividades}
+    datos = ("direccion", "web", "wiki", "horario", "resumen", "gratis", "accesible")
+    return [l for l in lugares if any(l[k] is not None for k in datos) or l["redes"] or l["id"] in con_agenda]
 
 
 def distinguir(lugares, estaciones, cercanias):
@@ -231,7 +249,12 @@ def limpiar():
     lineas, estaciones = limpiar_estaciones(leer("estado"), leer("estaciones"))
     trazar_lineas(lineas, estaciones, leer("lineas"))
     lugares, cuenta = limpiar_lugares(leer("lugares"), correcciones)
-    completar(lugares, json.loads((RAIZ / "datos" / "fichas.json").read_text(encoding="utf-8")), leer("wikidata"))
+    fichas = json.loads((RAIZ / "datos" / "fichas.json").read_text(encoding="utf-8"))
+    if (CRUDO / "solicitudes.json").exists():
+        sumar_solicitudes(lugares, fichas, leer("solicitudes")["lugares"])
+    completar(lugares, fichas, leer("wikidata"))
+    for l in lugares:
+        l["web"] = enlace(l["web"])
     anotadas, filas_malas = leer_actividades(RAIZ / "datos" / "actividades.csv", lugares)
     leidas = []
     for nombre, funciones in {CINETECA: leer("cineteca"), **leer("calendarios")}.items():
@@ -240,6 +263,10 @@ def limpiar():
         for f in funciones:
             leidas += con_lugar([f], f["lugar"], lugares)
     actividades = juntar(anotadas, leidas)
+    for a in actividades:
+        a["enlace"] = enlace(a["enlace"])  # viene de otros sitios: solo puede ser una dirección web
+    todos, lugares = len(lugares), con_lo_minimo(lugares, actividades)
+    cuenta["sin_datos"], cuenta["finales"] = todos - len(lugares), len(lugares)
     cercanias = calcular_cercanias(estaciones, lugares)
     distinguir(lugares, estaciones, cercanias)
     comunas = [{"nombre": c["tags"]["name"], **c["center"]} for c in leer("comunas")["elements"]]

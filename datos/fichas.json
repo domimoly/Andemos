@@ -350,7 +350,10 @@
         "instagram": "https://www.instagram.com/museodelaeducacion",
         "facebook": "https://www.facebook.com/Museo.Educacion",
         "youtube": "https://www.youtube.com/channel/UCl2uOZh14viSnV8Ql24xY8Q"
-      }
+      },
+      "entrada": "gratis",
+      "fuente": "https://www.cultura.gob.cl/agendacultural/rm-abre-las-celebraciones-por-los-80-anos-del-nobel-de-gabriela-mistral-con-una-muestra-inmersiva-inedita/",
+      "revisado": "2026-12-25"
     },
     "way/24964200": {
       "horario": "lun a dom 07:00-20:00",
@@ -398,7 +401,11 @@
         "x": "https://x.com/Londres_38",
         "youtube": "https://www.youtube.com/londres38",
         "tiktok": "https://www.tiktok.com/@londres.38"
-      }
+      },
+      "resumen": "Espacio de memoria en una casa de la calle Londres. También abre el primer sábado del mes, de 10:00 a 14:00.",
+      "horario": "mié 10:00-14:00",
+      "fuente": "https://www.londres38.cl/",
+      "revisado": "2026-12-25"
     },
     "node/14318729101": {
       "entrada": "gratis",
@@ -481,13 +488,20 @@
       "redes": {
         "instagram": "https://www.instagram.com/ilposto.cl",
         "youtube": "https://www.youtube.com/channel/UC02Fqgo4OijlURp2hDRkzLw"
-      }
+      },
+      "horario": "lun a vie 10:00-18:00",
+      "fuente": "https://www.ilposto.cl/",
+      "revisado": "2026-12-25"
     },
     "node/11525650730": {
       "redes": {
         "instagram": "https://www.instagram.com/ilposto.cl",
         "youtube": "https://www.youtube.com/channel/UC02Fqgo4OijlURp2hDRkzLw"
-      }
+      },
+      "horario": "jue a vie 15:00-18:00; sáb 11:00-14:00",
+      "web": "https://www.ilposto.cl/",
+      "fuente": "https://www.ilposto.cl/",
+      "revisado": "2026-12-25"
     },
     "way/297288263": {
       "redes": {
@@ -664,7 +678,10 @@
         "facebook": "https://www.facebook.com/culturanunoa",
         "x": "https://x.com/culturanunoa",
         "youtube": "https://www.youtube.com/@culturanunoatv"
-      }
+      },
+      "horario": "lun a vie 08:30-20:00",
+      "fuente": "https://www.ccn.cl/",
+      "revisado": "2026-12-25"
     },
     "way/1425948583": {
       "redes": {
@@ -692,7 +709,10 @@
         "instagram": "https://www.instagram.com/galeria_gabriela_mistral",
         "facebook": "https://www.facebook.com/galeriagabrielamistral",
         "x": "https://x.com/galeriagm"
-      }
+      },
+      "horario": "lun a vie 10:00-18:00",
+      "fuente": "https://galeriagm.cultura.gob.cl/",
+      "revisado": "2026-12-25"
     },
     "node/12241449381": {
       "horario": "lun a vie 11:00-14:00, 15:00-19:00",
@@ -754,6 +774,47 @@
       "resumen": "La sala de cine de la Universidad Católica, en su centro de extensión de la Alameda.",
       "web": "https://extension.uc.cl/cine-uc/cine-uc/",
       "fuente": "https://extension.uc.cl/cartelera_cine/cine-y-literatura-vidas-escritas-vidas-filmadas/"
+    },
+    "node/10943273387": {
+      "entrada": "gratis",
+      "precio": "Hay que agendar la visita antes",
+      "fuente": "https://www.museobancocentral.cl/informacion.html",
+      "revisado": "2026-12-25"
+    },
+    "way/1355959258": {
+      "entrada": "gratis",
+      "precio": "Solo con visita guiada, agendada antes",
+      "fuente": "https://fundaciondeliadelcarril.cl/informacion-visita/",
+      "revisado": "2026-12-25"
+    },
+    "node/10863893661": {
+      "entrada": "mixta",
+      "precio": "$2.000, estudiantes y mayores $1.000. Los domingos es gratis",
+      "horario": "mar a dom 10:00-18:00",
+      "fuente": "https://www.museodelsonido.cl/",
+      "revisado": "2026-12-25"
+    },
+    "node/12241457953": {
+      "horario": "lun a dom 12:00-23:00",
+      "fuente": "https://oceanpacifics.cl/museo/",
+      "revisado": "2026-12-25"
+    },
+    "node/10943273390": {
+      "entrada": "gratis",
+      "horario": "mar 10:00-12:00",
+      "fuente": "https://www.registromuseoschile.cl/663/w3-article-126967.html",
+      "revisado": "2026-12-25"
+    },
+    "node/12542607451": {
+      "accesible": "si",
+      "fuente": "https://www.bomberos.cl/museo-nacional-de-bomberos-de-chile",
+      "revisado": "2026-12-25"
+    },
+    "node/10928002663": {
+      "entrada": "pagada",
+      "precio": "Mayores y escolares $2.000, menores de 10 años gratis",
+      "fuente": "https://www.encancha.cl/enlahora/panoramas/2025/11/07/descubre-los-secretos-del-palacio-cousino-este-fin-de-semana-ubicacion-horarios-y-precios-de-las-visitas-guiadas/",
+      "revisado": "2026-12-25"
     }
   }
 }

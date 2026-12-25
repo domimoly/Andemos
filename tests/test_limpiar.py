@@ -40,7 +40,7 @@ def test_el_trazo_parte_y_termina_en_las_puntas_sin_saltos(limpio):
 
 def test_no_quedan_lugares_repetidos_ni_sin_nombre(limpio):
     c = limpio["cuenta"]
-    assert c["crudos"] == c["finales"] + c["sin_nombre"] + c["privados"] + c["quitados"] + c["cadenas"] + c["repetidos"]
+    assert c["crudos"] == c["finales"] + c["sin_nombre"] + c["privados"] + c["quitados"] + c["cadenas"] + c["repetidos"] + c["sin_datos"]
     vistos = {}
     for l in limpio["lugares"]:
         assert l["nombre"]

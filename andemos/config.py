@@ -5,11 +5,14 @@ CRUDO = RAIZ / "datos" / "crudo"
 WEB = RAIZ / "web"
 BASE = RAIZ / "datos" / "andemos.db"
 
+REGLAS = ("default-src 'none'; script-src {codigo}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; "
+          "connect-src 'self' https://es.wikipedia.org https://docs.google.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
 AGENTE = "andemos/1.0 (proyecto personal)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 METRO = "https://www.metro.cl/api/estadoRedDetalle.php"
 PAGINA = "https://domimoly.github.io/Andemos/"
+SOLICITUDES = None  # el enlace a la hoja «Aprobadas» publicada como CSV
 CARTELERA = "https://cinetecanacional.gob.cl/cartelera/"
 
 CAJA = "-33.75,-70.90,-33.25,-70.40"

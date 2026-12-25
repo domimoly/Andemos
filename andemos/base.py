@@ -6,7 +6,7 @@ import time
 from andemos import historial
 from andemos.config import BASE, RAIZ
 
-VERSION = 6
+VERSION = 7
 DEL_MAPA = ("apertura", "excepcion", "perfil", "actividad", "cercania", "parada", "trazo", "comuna", "lugar", "estacion", "linea")
 
 ESQUEMA = """
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS cercania (estacion TEXT NOT NULL REFERENCES estacion,
   metros INTEGER NOT NULL, minutos INTEGER NOT NULL, PRIMARY KEY (estacion, lugar));
 CREATE TABLE IF NOT EXISTS comuna (nombre TEXT PRIMARY KEY, lat REAL NOT NULL, lon REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS carga (id INTEGER PRIMARY KEY, momento INTEGER NOT NULL, crudos INTEGER, sin_nombre INTEGER,
-  privados INTEGER, quitados INTEGER, cadenas INTEGER, repetidos INTEGER, finales INTEGER, huella TEXT NOT NULL);
+  privados INTEGER, quitados INTEGER, cadenas INTEGER, repetidos INTEGER, sin_datos INTEGER, finales INTEGER, huella TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS estado (id INTEGER PRIMARY KEY, linea TEXT NOT NULL, estacion TEXT NOT NULL,
   abierta INTEGER NOT NULL, detalle TEXT, desde INTEGER NOT NULL, hasta INTEGER, cortado INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS historial (id TEXT NOT NULL, lugar TEXT NOT NULL, clase TEXT NOT NULL, titulo TEXT NOT NULL,
@@ -97,10 +97,10 @@ def cargar(db, d):
         historial.anotar(db)
         db.executemany("INSERT INTO cercania VALUES (?, ?, ?, ?)", d["cercanias"])
         db.executemany("INSERT INTO comuna VALUES (:nombre, :lat, :lon)", d["comunas"])
-        db.execute("INSERT INTO carga (momento, crudos, sin_nombre, privados, quitados, cadenas, repetidos, finales, huella) "
-                   "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        db.execute("INSERT INTO carga (momento, crudos, sin_nombre, privados, quitados, cadenas, repetidos, sin_datos, finales, huella) "
+                   "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                    (int(time.time()), *(d["cuenta"][k] for k in
-                                        ("crudos", "sin_nombre", "privados", "quitados", "cadenas", "repetidos", "finales")), huella()))
+                                        ("crudos", "sin_nombre", "privados", "quitados", "cadenas", "repetidos", "sin_datos", "finales")), huella()))
 
 
 def datos(db):
