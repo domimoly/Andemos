@@ -54,7 +54,7 @@ svg.g { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 .red:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .red i { width: 10px; height: 10px; border-radius: 50%; background: #43c06b; flex: none; margin-top: -2px; }
 .red.mal i { background: #ffbe2e; }
-.a-metro { display: none; color: inherit; text-decoration: none; gap: 4px; }
+.a-metro { display: none; white-space: nowrap; color: inherit; text-decoration: none; gap: 4px; }
 .a-metro svg { width: 16px; height: 16px; margin-top: -3px; }
 .sin-red #red, .sin-red .estado { display: none; }
 .sin-red .a-metro { display: flex; }
@@ -164,7 +164,7 @@ svg.g { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 .vacio b { color: var(--tinta); font-size: 1.188rem; line-height: 1.25; }
 .vacio button { color: var(--tinta); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
 
-#pagina { flex: 1; min-height: 0; overflow-y: auto; }
+#pagina { flex: 1; min-height: 0; overflow: hidden auto; }
 .ancho { max-width: 1240px; margin: 0 auto; padding: 34px 28px 96px; }
 #pagina h1 { font-size: 2.125rem; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; max-width: 22em; }
 #pagina h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
@@ -465,12 +465,18 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
   .busqueda > label { position: absolute; clip-path: inset(50%); }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 1080px) {
+  .barra { gap: 8px 10px; padding: 0 16px; }
+  .menu a { padding: 4px 7px 0; font-size: .9375rem; }
+  .a-metro .largo { display: none; }
+  .a-metro .corto { display: revert !important; }
+}
 @media (max-width: 800px) {
   .barra { flex-wrap: wrap; padding: 0 16px; gap: 0 12px; }
   .logo svg { height: 29px; }
   .largo, .enlaces .largo { display: none; }
   .corto { display: revert !important; }
-  .red { margin-right: 42px; }
+  .red { flex: 1 1 0; min-width: 0; justify-content: flex-end; margin-right: 42px; line-height: 1.15; white-space: normal; }
   .acceso { top: 5px; right: 8px; bottom: auto; z-index: 11; width: 40px; height: 40px; background: none; color: #fff; box-shadow: none; }
   .leaflet-container .leaflet-bottom .leaflet-control-zoom { margin-bottom: 146px; }
   .portada { left: 10px; right: 10px; top: auto; bottom: 26px; width: auto; padding: 0; background: none; box-shadow: none; }
