@@ -5,26 +5,50 @@ on:
     - cron: "41 12 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
+
+env:
+  TZ: America/Santiago
 
 jobs:
   revisar:
     runs-on: ubuntu-latest
-    env:
-      TZ: America/Santiago
+    permissions:
+      contents: read
+    outputs:
+      detalle: ${{ steps.revisar.outputs.detalle }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - name: Leer las carteleras del día
-        run: python -m andemos extraer calendarios cineteca carteleras
+        run: python -m andemos extraer --diarias
         continue-on-error: true
+      - id: revisar
+        shell: bash
+        run: |
+          python -m andemos revisar | tee revision.txt
+          fin=$(openssl rand -hex 8)
+          { echo "detalle<<$fin"; cat revision.txt; echo "$fin"; } >> "$GITHUB_OUTPUT"
+
+  avisar:
+    needs: revisar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - shell: bash
-        run: python -m andemos revisar | tee revision.txt
-      - run: python -m andemos.avisos "Datos por poner al día" revision.txt
+        run: |
+          echo "$DETALLE" > revision.txt
+          python3 -m andemos.avisos "Datos por poner al día" revision.txt
         env:
+          DETALLE: ${{ needs.revisar.outputs.detalle }}
           GH_TOKEN: ${{ github.token }}
