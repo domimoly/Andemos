@@ -94,16 +94,19 @@ test('un enlace con código no llega a la página', () => {
   assert.equal(e(`esc('<img src=x onerror="a">')`), '&#60;img src=x onerror=&#34;a&#34;&#62;');
 });
 
-test('el horario del formulario queda escrito como en las fichas', () => {
-  const e = enero('12:00');
-  assert.equal(e(`horarioEnTexto([{ dias: [4, 2, 3], abre: '10:00', cierra: '18:00' }, { dias: [6], abre: '11:00', cierra: '14:00' }, { dias: [], abre: '', cierra: '' }])`), 'mar a jue 10:00-18:00; sáb 11:00-14:00');
-  assert.equal(e(`horarioEnTexto([{ dias: [1, 3], abre: '09:30', cierra: '13:00' }])`), 'lun, mié 09:30-13:00');
+test('el formulario pide lo justo y dice qué falta', () => {
+  const e = enero('12:00'), bien = `{ nombre: 'Sala Nueva', direccion: 'Agustinas 1025, Santiago', cuentan: 'Teatro, de jueves a sábado', contacto: 'sala@teatro.cl' }`;
+  igual(e(`revisarPedido(${bien})`), []);
+  igual(e(`revisarPedido({ ...${bien}, contacto: '+56 9 1234 5678' })`), []);
+  igual(e(`revisarPedido({ nombre: '', direccion: '', cuentan: '', contacto: '1234' }).map(f => f[0])`), ['nombre', 'direccion', 'cuentan', 'contacto']);
+  assert.equal(e(`yaEsta('MUSEO').id`), 'm');
+  assert.equal(e(`yaEsta('Sala Nueva')`), undefined);
 });
 
-test('el formulario dice qué falta', () => {
-  const e = enero('12:00'), bien = `{ nombre: 'Sala Nueva', tipo: 'teatro', direccion: 'Calle 1', lat: -33.4, lon: -70.6, web: '', franjas: [], contacto: 'a@b.cl' }`;
-  igual(e(`revisarPedido(${bien})`), []);
-  igual(e(`revisarPedido({ nombre: '', tipo: '', direccion: '', web: 'javascript:x', franjas: [{ dias: [1], abre: '18:00', cierra: '10:00' }], contacto: 'a' }).map(f => f[0])`), ['nombre', 'tipo', 'direccion', 'donde', 'web', 'horario', 'contacto']);
-  assert.equal(e(`yaEsta({ ...${bien}, nombre: 'museo', lat: -33.4005 }).id`), 'm');
-  assert.equal(e(`yaEsta({ ...${bien}, lat: -33.45 })`), undefined);
+test('la solicitud lleva lo que se escribió y dónde buscarlo', () => {
+  const e = enero('12:00'), carta = contacto => e(`carta({ nombre: 'Sala Nueva', direccion: 'Agustinas 1025, Santiago', cuentan: 'Teatro', contacto: '${contacto}', apodo: '' })`);
+  assert.equal(carta('sala@teatro.cl').replyto, 'sala@teatro.cl');
+  assert.equal(carta('22 345 6789').replyto, undefined);
+  assert.equal(carta('22 345 6789').contacto, '22 345 6789');
+  assert.equal(carta('22 345 6789').mapa, 'https://www.openstreetmap.org/search?query=Agustinas+1025%2C+Santiago');
 });
