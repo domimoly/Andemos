@@ -125,10 +125,10 @@ function buscador() {
   ubicar.hidden = !!red?.fijo || !navigator.geolocation;
   ubicar.addEventListener('click', () => {
     ubicar.textContent = 'Buscando…';
-    navigator.geolocation.getCurrentPosition(p => {
+    ubicarme().then(aqui => {
       ubicar.textContent = 'Usar mi ubicación';
-      irA(`estacion/${laMasCercana({ lat: p.coords.latitude, lon: p.coords.longitude }, () => true).id}`);
-    }, () => { ubicar.textContent = 'No pude obtener tu ubicación'; }, { timeout: 10000 });
+      irA(`estacion/${laMasCercana(aqui, () => true).id}`);
+    }, () => { ubicar.textContent = 'No pude obtener tu ubicación'; });
   });
 }
 

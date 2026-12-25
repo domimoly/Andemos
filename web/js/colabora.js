@@ -38,7 +38,7 @@ function verColabora() {
       <form class="pedir" id="pedir" novalidate>
         ${pregunta('nombre', '¿Cómo se llama el lugar?', 'Por ejemplo: Museo del Sonido', 'input', 'autocomplete="organization"', '<p id="ya-esta" role="status"></p>')}
         ${pregunta('direccion', '¿Cuál es la dirección?', 'Calle, número y comuna', 'input', 'autocomplete="street-address"')}
-        ${pregunta('cuentan', 'Cuéntanos del lugar', 'Qué hacen, qué días y a qué hora abren, y si se paga entrada', 'textarea', 'rows="5"')}
+        ${pregunta('cuentan', 'Cuéntanos del lugar', 'Qué hacen, qué días y a qué hora abren, y si se paga entrada', 'textarea', 'rows="3"')}
         ${pregunta('contacto', '¿Cómo te contactamos?', 'Tu correo o tu teléfono, lo que prefieras. No se publica.', 'input', 'autocomplete="email"')}
         <input name="apodo" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="campo"><button class="enviar">Enviar</button><p id="resultado" role="status"></p></div>

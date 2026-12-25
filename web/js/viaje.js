@@ -26,6 +26,12 @@ function bajada(l, ids) {  // sin salida, la estación más cercana; con salida,
   return paradas(l, ids).map(c => ({ ...c, viaje: llega[c.estacion] })).sort((a, b) => total(a) - total(b))[0] ?? null;
 }
 
+let yo = null, porCercania = true;  // la ubicación no se guarda: se pierde al cerrar la página
+const miPunto = () => yo ?? estaciones[salida];
+const ubicarme = () => new Promise((listo, falla) => navigator.geolocation.getCurrentPosition(p => listo(yo = { lat: p.coords.latitude, lon: p.coords.longitude }), falla, { timeout: 10000 }));
+const cercaDe = (ids, punto) => [...ids].sort((a, b) => distancia(punto, estaciones[a]) - distancia(punto, estaciones[b]));
+const aCuanto = metros => metros < 950 ? `a ${Math.max(1, Math.round(metros / 100))}00 m` : `a ${(metros / 1000).toLocaleString('es-CL', { maximumFractionDigits: 1 })} km`;
+
 function tramo({ n, cambios, lineas: usadas }) {
   if (!n) return '<p class="viaje"><span>Es tu estación</span></p>';
   const donde = cambios.length ? `, cambias en ${cambios.map(id => esc(estaciones[id].nombre)).join(' y ')}` : ', sin transbordo';

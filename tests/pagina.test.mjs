@@ -14,7 +14,8 @@ function abrir(ahora) {
     static now() { return new Date(ahora).getTime(); }
   }
   const c = vm.createContext({ document: { querySelector: () => nada, querySelectorAll: () => [], documentElement: nada }, window: {}, localStorage: { getItem: () => null, setItem() {} },
-    Date: Reloj, Intl, URL, URLSearchParams, matchMedia: () => ({ matches: true }), METROS_MIN: 80 / 1.3, marcas: {}, panel: nada, console });
+    Date: Reloj, Intl, URL, URLSearchParams, matchMedia: () => ({ matches: true }), METROS_MIN: 80 / 1.3, marcas: {}, panel: nada, console,
+    distancia: (a, b) => 1000 * Math.hypot(a.lat - b.lat, a.lon - b.lon) });
   vm.runInContext(ARCHIVOS.map(a => readFileSync(new URL(`${a}.js`, web), 'utf8')).join('\n'), c);
   return codigo => vm.runInContext(codigo, c);
 }
@@ -117,4 +118,12 @@ test('si el formulario falla, el correo ya va escrito', () => {
   assert.equal(u.protocol, 'mailto:');
   assert.equal(u.searchParams.get('subject'), 'Sumar Sala & Café');
   assert.match(u.searchParams.get('body'), /Dirección: Agustinas 1\n\nTeatro "chico"\ny danza\n\nContacto: 22 345 6789$/);
+});
+
+test('las estaciones de una línea se ordenan desde la más cercana', () => {
+  const e = enero('12:00');
+  e(`['a', 'b', 'c'].forEach((id, i) => { estaciones[id].lat = i; })`);
+  igual(e(`cercaDe(lineas.L1.estaciones, { lat: 1.8, lon: -70.6 })`), ['c', 'b', 'a']);
+  igual(e(`lineas.L1.estaciones`), ['a', 'b', 'c']);
+  igual(e(`[20, 420, 960, 3240].map(aCuanto)`), ['a 100 m', 'a 400 m', 'a 1 km', 'a 3,2 km']);
 });

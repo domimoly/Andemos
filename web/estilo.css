@@ -132,9 +132,10 @@ svg.g { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
 .aviso button { text-decoration: underline; font-weight: 700; }
 
 .filtros { padding: 16px 22px 12px; border-bottom: 1px solid var(--raya); display: grid; gap: 12px; position: sticky; top: 0; background: var(--papel); z-index: 1; }
-.minutos { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--hueco); border-radius: 9px; padding: 4px; }
-.minutos button { text-align: center; min-height: 44px; border-radius: 6px; font-weight: 600; color: var(--suave); }
-.minutos [aria-pressed=true] { background: light-dark(#fff, #3b434a); color: var(--tinta); box-shadow: 0 1px 4px rgb(0 0 0 / .18); }
+.minutos, .orden { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--hueco); border-radius: 9px; padding: 4px; }
+.orden { grid-template-columns: 2fr 3fr; }
+.minutos button, .orden button { text-align: center; min-height: 44px; border-radius: 6px; font-weight: 600; color: var(--suave); }
+.minutos [aria-pressed=true], .orden [aria-pressed=true] { background: light-dark(#fff, #3b434a); color: var(--tinta); box-shadow: 0 1px 4px rgb(0 0 0 / .18); }
 .tipos { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 22px; }
 .tipos::-webkit-scrollbar { display: none; }
 .tipos button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--raya); font-size: 0.9375rem; }
@@ -352,6 +353,8 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
 .plan p { grid-column: 1 / -1; color: var(--suave); margin-top: 5px; }
 .plan p::first-letter { text-transform: uppercase; }
 .acotar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sin-ubicacion > * { grid-column: 1 / -1; }
+.sin-ubicacion label span { display: none; }
 .acotar label, .portada label { color: var(--suave); font-size: .9375rem; }
 .acotar select, .portada select { width: 100%; height: 44px; margin-top: 2px; border: 1px solid light-dark(#aeb5ba, #55606a); border-radius: 8px; padding: 3px 10px 0; background: light-dark(#fff, #14171a); color: var(--tinta); font-size: 1rem; text-overflow: ellipsis; }
 .otro-dia { padding: 28px 22px 14px; color: var(--suave); }
@@ -407,20 +410,20 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
 .franja button { flex: none; width: 40px; height: 40px; display: grid; place-items: center; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.combinacion { display: flex; align-items: center; height: 32px; margin: 28px calc(50% - 50vw) 0; overflow: hidden; }
+.combinacion { display: flex; align-items: center; height: 32px; margin: 18px calc(50% - 50vw) 0; overflow: hidden; }
 .combinacion i { position: relative; flex: 1; height: 8px; background: var(--c); }
 .combinacion i::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 12px; height: 12px; translate: -50% -50%; border: 10px solid var(--c); border-radius: 50%; background: #fff; }
 .combinacion .L1 { --c: var(--marca) !important; }
-.pedir { display: grid; gap: 30px; max-width: 640px; margin-top: 34px; font-size: 1.125rem; }
-.pedir small { color: var(--suave); font-size: 1rem; }
+.pedir { display: grid; gap: 20px; max-width: 540px; margin-top: 22px; }
+.pedir small { color: var(--suave); font-size: .9375rem; }
 .falla:empty { display: none; }
-.campo { display: grid; gap: 6px; }
-.campo label { font-size: 1.375rem; font-weight: 800; line-height: 1.2; }
-.campo input, .campo textarea { width: 100%; min-height: 58px; margin-top: 4px; padding: 5px 16px 0; border: 2px solid light-dark(#6d767d, #7b8791); border-radius: 10px; background: light-dark(#fff, #14171a); color: inherit; font: inherit; }
-.campo textarea { padding: 14px 16px; line-height: 1.45; resize: vertical; }
+.campo { display: grid; gap: 2px; }
+.campo label { font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
+.campo input, .campo textarea { width: 100%; min-height: 46px; margin-top: 4px; padding: 4px 14px 0; border: 1.5px solid light-dark(#6d767d, #7b8791); border-radius: 10px; background: light-dark(#fff, #14171a); color: inherit; font: inherit; }
+.campo textarea { padding: 10px 14px; line-height: 1.4; resize: vertical; }
 .campo [aria-invalid=true] { border-color: light-dark(#c70d17, #ff5a63); }
 .falla { color: light-dark(#b00b14, #ff8a90); font-weight: 600; }
-.enviar { min-height: 62px; padding: 3px 26px 0; border-radius: 10px; background: var(--marca); color: #fff; font-size: 1.25rem; font-weight: 800; text-align: center; }
+.enviar { min-height: 50px; padding: 3px 26px 0; border-radius: 10px; background: var(--marca); color: #fff; font-size: 1.125rem; font-weight: 800; text-align: center; }
 .enviar:disabled { opacity: .6; }
 .sumar { margin-top: 8px; }
 .gracias { font-size: 1.25rem; }
@@ -529,6 +532,7 @@ i.de-whatsapp { mask-image: url(redes/whatsapp.svg); }
   .filtros, .lugar, .grupo, .aviso, .plan { padding-left: 18px; padding-right: 18px; }
   .filtros { position: static; padding-top: 8px; padding-bottom: 8px; gap: 8px; display: flex; flex-wrap: wrap; align-items: center; }
   .minutos { display: none; }
+  .orden, .sin-ubicacion { flex: 1 0 100%; }
   .a-pie { flex: none; height: 38px; padding: 3px 4px 0 10px; border: 0; border-radius: 19px; background: var(--tinta); color: var(--papel); font-size: .9375rem; font-weight: 700; }
   .acotar { flex: 1 0 100%; }
   .tipos button { min-height: 38px; }

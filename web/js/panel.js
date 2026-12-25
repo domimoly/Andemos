@@ -27,7 +27,7 @@ function ponerFlechas() {
 
 const aPie = () => `<div class="minutos largo" role="group" aria-label="Tiempo caminando">${[5, 10, 15].map(m => `<button data-min="${m}">${m} min</button>`).join('')}</div>
   <select class="corto a-pie" aria-label="Tiempo caminando">${[5, 10, 15].map(m => `<option value="${m}" ${m === minutos ? 'selected' : ''}>${m} min</option>`).join('')}</select>`;
-const filtros = () => `<div class="filtros">
+const filtros = (antes = '') => `<div class="filtros">${antes}
   ${aPie()}
   <div class="tipos" data-flechas role="group" aria-label="Tipo de lugar"></div>
 </div>`;
@@ -54,14 +54,14 @@ function verEstacion() {
     ${e.cerca.length ? filtros() : ''}
     <ul id="lista"></ul>`;
   ponerFlechas();
-  const aqui = $('.tira [aria-current]').parentElement, caja = $('.tira');
-  caja.scrollLeft = aqui.offsetLeft - caja.clientWidth / 2 + aqui.offsetWidth / 2;
+  centrarTira();
   pintarEstado();
   pintarLista();
 }
 
 function verLinea() {
   const l = lineas[vista.linea], [desde, hasta] = [l.estaciones[0], l.estaciones.at(-1)].map(id => estaciones[id].nombre);
+  const primera = porCercania && miPunto() && cercaDe(l.estaciones, miPunto())[0];
   lineaActiva = l.id;
   pintarCabeza(l);
   panel.innerHTML = `
@@ -70,12 +70,35 @@ function verLinea() {
       <h2>${esc(l.nombre)}</h2>
       <p>${esc(desde)} a ${esc(hasta)}, ${l.estaciones.length} estaciones</p>
     </header>
-    ${tira(l)}
-    ${filtros()}
+    ${tira(l, primera)}
+    ${filtros(`<div class="orden" role="group" aria-label="Orden de las estaciones"><button data-orden="" aria-pressed="${!primera}">En orden</button><button data-orden="cerca" aria-pressed="${!!primera}">${!yo && salida ? 'Cerca de mi estación' : 'Cerca de mí'}</button></div>`)}
     <ul id="lista"></ul>`;
   ponerFlechas();
+  if (primera) centrarTira();
   pintarEstado();
   pintarLista();
+}
+
+function centrarTira() {
+  const aqui = $('.tira [aria-current]').parentElement, caja = $('.tira');
+  caja.scrollLeft = aqui.offsetLeft - caja.clientWidth / 2 + aqui.offsetWidth / 2;
+}
+
+async function ordenar(cerca) {
+  porCercania = !!cerca;
+  const boton = $('[data-orden=cerca]');
+  if (cerca && !miPunto()) {
+    boton.textContent = 'Buscando…';
+    if (red?.fijo || !navigator.geolocation || !await ubicarme().catch(() => null)) {
+      if (!boton.isConnected) return;
+      boton.parentElement.outerHTML = `<div class="acotar sin-ubicacion" role="status"><p>No pude obtener tu ubicación. Elige una estación:</p>${elegirEstacion('cerca-de', 'Mi estación')}</div>`;
+      $('#cerca-de').focus();
+      return $('#cerca-de').addEventListener('input', ev => { ponerMia(ev.target.value); verLinea(); });
+    }
+    if (!boton.isConnected) return;
+  }
+  verLinea();
+  $(`[data-orden="${cerca}"]`).focus();
 }
 
 function pintarEstado() {
@@ -131,8 +154,9 @@ function pintarLista() {
     ajustar();
   } else {
     const porEstacion = Object.groupBy(aLaVista, c => c.estacion);
-    $('#lista').innerHTML = l.estaciones.filter(id => porEstacion[id]).map(id => `
-      <li class="grupo"><button data-ir="estacion/${id}">${esc(estaciones[id].nombre)}</button><span>${porEstacion[id].length}</span></li>
+    const punto = porCercania && miPunto(), orden = punto ? cercaDe(l.estaciones, punto) : l.estaciones;
+    $('#lista').innerHTML = orden.filter(id => porEstacion[id]).map(id => `
+      <li class="grupo"><button data-ir="estacion/${id}">${esc(estaciones[id].nombre)}</button><span>${!punto ? porEstacion[id].length : id === salida && !yo ? 'Tu estación' : aCuanto(distancia(punto, estaciones[id]))}</span></li>
       ${porEstacion[id].map(c => fila(c)).join('')}`).join('') + verResto || '<li class="vacio"><b>Nada con esos filtros.</b><button data-min="15">Ver hasta 15 minutos</button></li>';
     deLaLinea = aLaVista.map(c => c.lugar);
     ajustar();
@@ -160,6 +184,7 @@ panel.addEventListener('click', ev => {
   if (!b) return;
   if (b.dataset.linea) { lineaActiva = b.dataset.linea; verEstacion(); }
   if (b.dataset.min) cambiarMinutos(+b.dataset.min);
+  if (b.dataset.orden !== undefined) ordenar(b.dataset.orden);
   if (b.dataset.mia) ponerMia(b.dataset.mia === salida ? null : b.dataset.mia);
   if (b.dataset.todos !== undefined) { todos = !todos; pintarLista(); }
   if (b.dataset.tipo !== undefined) { tipo = b.dataset.tipo || null; pintarLista(); }
