@@ -3,9 +3,19 @@ import json
 import time
 import urllib.parse
 import urllib.request
+from datetime import date
 
 from andemos.agenda import leer_calendario, leer_cartelera, leer_tabla
+from andemos.carteleras import SITIOS
 from andemos.config import AGENTE, CAJA, CARTELERA, CONSULTAS, CRUDO, METRO, OVERPASS, PROPIEDADES, RAIZ, WIKIDATA
+
+DIARIAS = ("calendarios", "cineteca", "carteleras")
+fallas = []
+
+
+def avisar(nombre, error):
+    fallas.append(nombre)
+    print(f"{nombre} no respondió ({error})")
 
 
 def pedir_texto(url, datos=None, espera=30):
@@ -54,13 +64,28 @@ def pedir_calendarios(ruta=RAIZ / "datos" / "calendarios.csv", pedir=pedir_texto
                 raise ValueError("no es un calendario")
             salida[f["lugar"]] = leer_calendario(texto, f["clase"])
         except Exception as e:
-            print(f"{f['lugar']} no respondió ({e})")
+            avisar(f["lugar"], e)
     return {f["lugar"]: salida.get(f["lugar"], []) for f in filas}
+
+
+def pedir_carteleras(pedir=pedir_texto, hoy=None):
+    """Las de los sitios que no publican un calendario. Si uno falla o cambia su página, se conserva lo último que se leyó."""
+    antes, hoy = CRUDO / "carteleras.json", hoy or date.today()
+    salida = json.loads(antes.read_text(encoding="utf-8")) if antes.exists() else {}
+    for sitio, (direcciones, leer) in SITIOS.items():
+        try:
+            leidas = leer("\n".join(pedir(url) for url in direcciones(hoy)), hoy)
+            if not leidas:
+                raise ValueError("no se encontró ninguna función")
+            salida[sitio] = leidas
+        except Exception as e:
+            avisar(sitio, e)
+    return salida
 
 
 def extraer(nombres=None):
     CRUDO.mkdir(parents=True, exist_ok=True)
-    for nombre in nombres or [*CONSULTAS, "wikidata", "cineteca", "calendarios", "estado"]:
+    for nombre in nombres or [*CONSULTAS, "wikidata", *DIARIAS, "estado"]:
         if nombre == "estado":
             datos = pedir(METRO)
         elif nombre == "wikidata":
@@ -69,6 +94,8 @@ def extraer(nombres=None):
             datos = leer_cartelera(pedir_texto(CARTELERA))
         elif nombre == "calendarios":
             datos = pedir_calendarios()
+        elif nombre == "carteleras":
+            datos = pedir_carteleras()
         else:
             datos = pedir(OVERPASS, {"data": f"[out:json][timeout:180][bbox:{CAJA}];{CONSULTAS[nombre]}"}, 200)
             time.sleep(5)  # Overpass es un servicio gratuito y compartido

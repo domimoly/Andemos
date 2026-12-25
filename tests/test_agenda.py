@@ -117,7 +117,9 @@ def test_la_pagina_recibe_los_horarios_por_dia(db):
 
 def test_revisar(limpio):
     r = revisar(limpio, "2026-12-30", probar=lambda url: ("elbiografo" not in url, "error 404"))
-    assert "Cine Arte Normandie" in [n for n, _ in r["por_vencer"]] and "Museo Nacional de Bellas Artes" not in [n for n, _ in r["por_vencer"]]
+    assert r["por_vencer"] == []  # el Normandie y la Cineteca terminan antes, pero se leen solos
+    assert revisar(limpio, "2027-01-05", probar=lambda url: (True, ""))["por_vencer"][0][0] == "Planetario Chile"
+    assert "Museo Palacio Cousiño" in [n for n, _, _ in r["vacios"]]
     assert {n for n, _, _ in r["rotos"]} == {"El Biógrafo"}
     assert r["viejas"] == []
     assert len(revisar(limpio, "2027-04-01", probar=lambda url: (True, ""))["viejas"]) > 50

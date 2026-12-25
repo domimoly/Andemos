@@ -10,7 +10,7 @@ def main():
     abrir = ordenes.add_parser("abrir", help="abre la página (es lo que hace si no escribes nada)")
     abrir.add_argument("--puerto", type=int, default=5050)
     bajar = ordenes.add_parser("extraer", help="vuelve a descargar los datos de OpenStreetMap y del Metro")
-    bajar.add_argument("cuales", nargs="*", help="solo algunos, por ejemplo: cineteca calendarios")
+    bajar.add_argument("cuales", nargs="*", help="solo algunos, por ejemplo: cineteca calendarios carteleras")
     ordenes.add_parser("cargar", help="limpia los datos y rehace la base")
     ordenes.add_parser("revisar", help="dice qué actividades vencen y qué enlaces dejaron de abrir")
     copia = ordenes.add_parser("exportar", help="crea sitio/index.html, una copia que funciona sola")
@@ -18,9 +18,15 @@ def main():
     args = p.parse_args()
 
     if args.orden == "extraer":
-        from andemos.extraer import extraer
+        from andemos.extraer import avisar, extraer, fallas
         from andemos.mapa import guardar_mapa
-        extraer(args.cuales)
+        for nombre in args.cuales or [None]:
+            try:
+                extraer([nombre] if nombre else None)
+            except Exception as e:
+                if not nombre:
+                    raise
+                avisar(nombre, e)
         if not args.cuales:
             guardar_mapa()
     db = conectar()
@@ -28,6 +34,8 @@ def main():
     db.close()
     if pendiente:
         preparar()
+    if args.orden == "extraer" and fallas:
+        raise SystemExit(f"No se pudo leer: {', '.join(fallas)}. Se conserva lo último que se leyó.")
     if args.orden == "revisar":
         from andemos.limpiar import limpiar
         from andemos.revisar import mostrar, revisar

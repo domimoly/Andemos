@@ -4,6 +4,7 @@ import html
 import io
 import json
 import re
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 
 CLASES = ("exposicion", "pelicula", "documental", "teatro", "danza", "musica", "taller", "feria", "visita")
@@ -11,6 +12,11 @@ SEMANA = ("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
 MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 DIAS = "lunes|martes|miércoles|jueves|viernes|sábado|domingo"
 CINETECA = "Cineteca Nacional de Chile"
+
+
+def plano(texto):
+    base = unicodedata.normalize("NFKD", texto or "")
+    return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in base if not unicodedata.combining(c)).lower()))
 
 
 def dias(texto):

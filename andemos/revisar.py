@@ -1,4 +1,4 @@
-"""Muestra lo que hay que poner al día: actividades por vencer, fichas viejas y enlaces que ya no abren."""
+"""Muestra lo que hay que poner al día: actividades por vencer, lugares sin información, fichas viejas y enlaces que ya no abren."""
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -25,17 +25,25 @@ def revisar(d, hoy=None, probar=abre):
     nombres = {l["id"]: l["nombre"] for l in d["lugares"]}
     vigentes = [a for a in d["actividades"] if a["hasta"] >= hoy]
     viejas = [l["nombre"] for l in d["lugares"] if l["revisado"] and (date.fromisoformat(hoy) - date.fromisoformat(l["revisado"])).days > VIEJA]
+    solos, al_dia = {a["lugar"] for a in d["leidas"] if a["hora"]}, {a["enlace"] for a in d["leidas"]}  # esos se actualizan todos los días
+    minutos = {}
+    for _, lugar, _, m in d["cercanias"]:
+        minutos[lugar] = min(m, minutos.get(lugar, m))
+    con_agenda = {a["lugar"] for a in d["actividades"]}
+    vacios = [l for l in d["lugares"] if l["id"] in minutos and l["web"] and l["id"] not in con_agenda and not l["horario"] and l["gratis"] is None]
     enlaces = {}
     for l in d["lugares"]:
         for url in filter(None, (l["web"], l["fuente"])):
             enlaces.setdefault(url, l["nombre"])
     for a in vigentes:
-        enlaces.setdefault(a["enlace"], nombres[a["lugar"]])
+        if a["enlace"] not in al_dia:
+            enlaces.setdefault(a["enlace"], nombres[a["lugar"]])
     enlaces.pop(None, None)
     with ThreadPoolExecutor(12) as grupo:
         rotos = [(url, por_que) for url, (bien, por_que) in zip(enlaces, grupo.map(probar, enlaces)) if not bien]
     return {"vigentes": len(vigentes), "filas": d["filas_malas"], "viejas": viejas,
-            "por_vencer": [(nombres[l], f) for f, l in por_vencer(vigentes, hoy)],
+            "por_vencer": [(nombres[l], f) for f, l in por_vencer(vigentes, hoy) if l not in solos],
+            "vacios": [(l["nombre"], minutos[l["id"]], l["web"]) for l in sorted(vacios, key=lambda l: minutos[l["id"]])],
             "enlaces": len(enlaces), "rotos": [(enlaces[url], url, por_que) for url, por_que in rotos]}
 
 
@@ -47,6 +55,7 @@ def mostrar(r):
     print(f"{r['vigentes']} actividades vigentes")
     lista("Filas con problemas en actividades.csv", r["filas"])
     lista("Lugares que se quedan sin actividades en 14 días", [f"{n} (hasta el {f[8:]}-{f[5:7]})" for n, f in r["por_vencer"]])
+    lista("Lugares cerca del Metro sin horario ni entrada, y su sitio para completarlos", [f"{n}, a {m} min: {url}" for n, m, url in r["vacios"]])
     lista(f"Fichas con más de {VIEJA} días sin revisar", r["viejas"])
     if len(r["rotos"]) == r["enlaces"]:
         return print("\nNo se pudo abrir ningún enlace. Revisa tu conexión.")

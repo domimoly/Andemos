@@ -2,11 +2,11 @@
 import json
 import math
 import re
-import unicodedata
 import urllib.parse
 from collections import Counter
 
-from andemos.agenda import CINETECA, con_lugar, leer_actividades, turnos
+from andemos.agenda import CINETECA, con_lugar, leer_actividades, plano, turnos
+from andemos.carteleras import juntar
 from andemos.config import CRUDO, DESVIO, METROS_POR_MINUTO, MINUTOS_MAX, RAIZ, REDES
 
 ALIAS = {"U.L.A.": "Unión Latinoamericana", "Pdte. Pedro Aguirre Cerda": "Presidente Pedro Aguirre Cerda",
@@ -23,11 +23,6 @@ DIAS = {"Mo": "lun", "Tu": "mar", "We": "mié", "Th": "jue", "Fr": "vie", "Sa": 
 
 def leer(nombre):
     return json.loads((CRUDO / f"{nombre}.json").read_text(encoding="utf-8"))
-
-
-def plano(texto):
-    base = unicodedata.normalize("NFKD", texto or "")
-    return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in base if not unicodedata.combining(c)).lower()))
 
 
 def metros(a, b):
@@ -237,11 +232,16 @@ def limpiar():
     trazar_lineas(lineas, estaciones, leer("lineas"))
     lugares, cuenta = limpiar_lugares(leer("lugares"), correcciones)
     completar(lugares, json.loads((RAIZ / "datos" / "fichas.json").read_text(encoding="utf-8")), leer("wikidata"))
-    actividades, filas_malas = leer_actividades(RAIZ / "datos" / "actividades.csv", lugares)
+    anotadas, filas_malas = leer_actividades(RAIZ / "datos" / "actividades.csv", lugares)
+    leidas = []
     for nombre, funciones in {CINETECA: leer("cineteca"), **leer("calendarios")}.items():
-        actividades += con_lugar(funciones, nombre, lugares)
+        leidas += con_lugar(funciones, nombre, lugares)
+    for funciones in leer("carteleras").values():
+        for f in funciones:
+            leidas += con_lugar([f], f["lugar"], lugares)
+    actividades = juntar(anotadas, leidas)
     cercanias = calcular_cercanias(estaciones, lugares)
     distinguir(lugares, estaciones, cercanias)
     comunas = [{"nombre": c["tags"]["name"], **c["center"]} for c in leer("comunas")["elements"]]
     return {"lineas": lineas, "estaciones": estaciones, "lugares": lugares, "comunas": comunas, "cuenta": cuenta,
-            "cercanias": cercanias, "actividades": actividades, "filas_malas": filas_malas}
+            "cercanias": cercanias, "actividades": actividades, "filas_malas": filas_malas, "leidas": leidas}
