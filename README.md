@@ -51,25 +51,46 @@ Se instala en el celular, abre sin internet y tiene un menú de accesibilidad. N
 
 Cada lugar se cuenta en la estación que le queda más cerca. No se incluyen los 33 cines de cadena, y puede faltar algún lugar que nadie ha registrado en OpenStreetMap.
 
+## Con qué está hecho
+
+| Parte | Tecnología |
+|---|---|
+| Página | HTML, CSS y JavaScript, **sin ningún framework**. El mapa usa la biblioteca Leaflet |
+| Datos | Python y SQLite |
+| API propia | Flask, un microframework de Python. Solo se usa en la versión del computador |
+| Publicación | GitHub Actions y GitHub Pages. La versión en línea no necesita servidor |
+
+### API propia
+
+Andemos tiene su propia API, que entrega todo en JSON. La página la usa para dibujar el mapa cuando se abre en el computador:
+
+| Ruta | Qué entrega |
+|---|---|
+| `GET /api/datos` | Líneas, estaciones, lugares con sus actividades e historial |
+| `GET /api/estado` | Las estaciones cerradas y los últimos cierres |
+
+En línea no hay un servidor que la responda, así que los mismos datos viajan dentro de la página.
+
 ## Cómo funciona
 
 ```mermaid
 flowchart LR
     O[OpenStreetMap<br>y Wikidata] --> L[Limpiar<br>y cruzar]
-    C[Carteleras<br>de 7 lugares] -->|cada día| L
+    C[Carteleras<br>de 21 lugares] -->|cada día| L
     F[Fichas y actividades<br>revisadas a mano] --> L
     L --> B[(SQLite)]
     M[metro.cl] -->|cada 2 minutos| B
-    B --> W[En tu computador<br>con Flask]
+    B --> W[En tu computador<br>con su API en Flask]
     B --> P[En línea<br>con GitHub Pages]
 ```
 
 | Paso | Qué hace | Dónde |
 |---|---|---|
-| Extraer | Descarga la red, los lugares y las carteleras | `extraer.py`, `carteleras.py` |
+| Extraer | Descarga la red, los lugares y las carteleras | `extraer.py`, `carteleras.py`, `exposiciones.py` |
 | Limpiar | Une repetidos y descarta los que no sirven: de 515 registros quedan 337 | `limpiar.py` |
 | Cruzar | Suma lo revisado a mano y calcula los minutos a cada estación | `agenda.py`, `limpiar.py` |
 | Guardar | Carga la base y conserva las actividades pasadas y los cierres de estaciones | `base.py`, `historial.py`, `estado.py` |
+| Entregar | La API propia, para la versión del computador | `web.py` |
 | Publicar | GitHub Actions corre las pruebas y rehace la versión en línea cada día | `exportar.py` |
 
 Si un sitio no responde, se conserva lo último que se leyó y se abre un aviso en los issues. El historial de actividades se puede descargar en [historial.csv](https://domimoly.github.io/Andemos/historial.csv).
@@ -138,7 +159,7 @@ Se abre en <http://localhost:5050>.
 | `python -m andemos revisar` | Dice qué fichas están viejas y qué enlaces ya no abren |
 | `python -m andemos exportar` | Crea una copia en un solo archivo HTML |
 
-Las 98 pruebas (87 de los datos y 11 de la página) se corren así:
+Las 113 pruebas (102 de los datos y 11 de la página) se corren así:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
@@ -192,11 +213,25 @@ Las tablas de `datos/` se abren con Excel y se cargan al volver a abrir Andemos.
 
 ## Fuentes
 
-Mapa, estaciones y lugares: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL. Redes sociales: [Wikidata](https://www.wikidata.org/), CC0, y el sitio de cada lugar. Estado de la red: [metro.cl](https://www.metro.cl/).
+**API que se consultan.** Todas son gratuitas y ninguna necesita una clave privada:
 
-Carteleras: [Cineteca Nacional](https://cinetecanacional.gob.cl/cartelera/), [Teatro UC](https://teatrouc.uc.cl/eventos/), [GAM](https://gam.cl/es/calendario/), [Normandie](https://normandie.cl/cartelera/), [Teatro Municipal de Santiago](https://municipal.cl/espectaculos/), [Nescafé de las Artes](https://www.teatro-nescafe-delasartes.cl/toda-la-programacion/) y [San Ginés](https://www.sangines.cl/cartelera/).
+| API | Qué entrega | Cuándo se usa |
+|---|---|---|
+| [Overpass](https://overpass-api.de/), de [OpenStreetMap](https://www.openstreetmap.org/copyright) | Estaciones, líneas, lugares y calles | Al actualizar los datos |
+| [Wikidata](https://www.wikidata.org/) | Las redes sociales de los lugares | Al actualizar los datos |
+| [metro.cl](https://www.metro.cl/) | Las estaciones cerradas | Cada 2 minutos, solo en el computador |
+| [Wikipedia](https://es.wikipedia.org/) | El resumen de algunos lugares | Al abrir su ficha |
+| [Web3Forms](https://web3forms.com/) | El envío del formulario | Al apretar «Enviar» en Colabora |
 
-Diseño: [Leaflet](https://leafletjs.com/), [Overpass](https://overpassfont.org/), [Outfit](https://fonts.google.com/specimen/Outfit) y los logos de [Simple Icons](https://simpleicons.org/), que son marcas de sus empresas.
+**Carteleras que se leen del sitio de cada lugar**, una vez al día:
+
+- **Teatros y cines:** [Cineteca Nacional](https://cinetecanacional.gob.cl/cartelera/), [Teatro UC](https://teatrouc.uc.cl/eventos/), [GAM](https://gam.cl/es/calendario/), [Normandie](https://normandie.cl/cartelera/), [Teatro Municipal de Santiago](https://municipal.cl/espectaculos/), [Nescafé de las Artes](https://www.teatro-nescafe-delasartes.cl/toda-la-programacion/) y [San Ginés](https://www.sangines.cl/cartelera/).
+- **Museos y centros:** [La Moneda](https://www.cclm.cl/exposiciones/), [Bellas Artes](https://www.mnba.gob.cl/cartelera), [Historia Natural](https://www.mnhn.gob.cl/cartelera), [Histórico Nacional](https://www.mhn.gob.cl/cartelera), [MAC](https://mac.uchile.cl/exposiciones/) en sus dos sedes, [Solidaridad Salvador Allende](https://www.mssa.cl/exposiciones/), [Artes Decorativas](https://www.artdec.gob.cl/cartelera), [Histórico Dominico](https://www.museodominico.gob.cl/cartelera), [Vicuña Mackenna](https://www.museovicunamackenna.gob.cl/cartelera) y [Educación Gabriela Mistral](https://www.museodelaeducacion.gob.cl/cartelera).
+- **Bibliotecas:** [Nacional](https://www.bibliotecanacional.gob.cl/cartelera), [de Santiago](https://www.bibliotecasantiago.gob.cl/cartelera) y [Recoleta Domínica](https://www.bibliotecadominica.gob.cl/cartelera).
+
+**Diseño:** [Leaflet](https://leafletjs.com/), [Overpass](https://overpassfont.org/) (la letra, que se llama igual que la API), [Outfit](https://fonts.google.com/specimen/Outfit) y los logos de [Simple Icons](https://simpleicons.org/), que son marcas de sus empresas.
+
+Los datos de OpenStreetMap son © de sus colaboradores, con licencia ODbL. Los de Wikidata son CC0 y los textos de Wikipedia, CC BY-SA.
 
 ## Autora
 
