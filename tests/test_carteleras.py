@@ -135,7 +135,7 @@ def test_un_sitio_caido_conserva_lo_ultimo_que_se_leyo(monkeypatch):
         return "<html>La página cambió</html>"
     antes = json.loads((modulo.CRUDO / "carteleras.json").read_text(encoding="utf-8"))
     assert modulo.pedir_carteleras(pedir, HOY) == antes
-    assert len(modulo.fallas) == 5
+    assert len(modulo.fallas) == len(modulo.SITIOS)
 
 
 def test_las_carteleras_calzan_con_un_lugar_del_mapa(limpio):

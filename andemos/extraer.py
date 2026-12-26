@@ -5,11 +5,13 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
+from andemos import carteleras
 from andemos.agenda import leer_calendario, leer_cartelera, leer_tabla
-from andemos.carteleras import SITIOS
 from andemos.config import AGENTE, CAJA, CARTELERA, CONSULTAS, CRUDO, METRO, OVERPASS, PROPIEDADES, RAIZ, WIKIDATA
+from andemos.exposiciones import MUSEOS, PUBLICOS
 
 DIARIAS = ("calendarios", "cineteca", "carteleras")
+SITIOS = {**carteleras.SITIOS, **MUSEOS}
 TOPE = 20_000_000  # ninguna de estas páginas pesa tanto: si llega algo así, no se lee
 fallas = []
 
@@ -79,7 +81,7 @@ def pedir_carteleras(pedir=pedir_texto, hoy=None):
     for sitio, (direcciones, leer) in SITIOS.items():
         try:
             leidas = leer("\n".join(pedir(url) for url in direcciones(hoy)), hoy)
-            if not leidas:
+            if not leidas and sitio not in PUBLICOS:  # un museo puede pasar un tiempo sin exposiciones
                 raise ValueError("no se encontró ninguna función")
             salida[sitio] = leidas
         except Exception as e:
