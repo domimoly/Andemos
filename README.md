@@ -235,4 +235,4 @@ Los datos de OpenStreetMap son © de sus colaboradores, con licencia ODbL. Los d
 
 ## Autora
 
-**Dominga Ruiz** ([domimoly](https://github.com/domimoly)), 2026. Las condiciones de uso están en [LICENSE](LICENSE).
+**Dominga Ruiz** ([domimoly](https://github.com/domimoly)), 2026. Es un proyecto personal. Las condiciones de uso están en [LICENSE](LICENSE).

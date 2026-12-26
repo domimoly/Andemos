@@ -7,7 +7,7 @@ BASE = RAIZ / "datos" / "andemos.db"
 
 REGLAS = ("default-src 'none'; script-src {codigo}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; "
           "connect-src 'self' https://es.wikipedia.org https://api.web3forms.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
-AGENTE = "andemos/1.0 (proyecto personal)"
+AGENTE = "andemos/1.0 (proyecto personal, https://github.com/domimoly/Andemos)"
 OVERPASS = "https://overpass-api.de/api/interpreter"
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 METRO = "https://www.metro.cl/api/estadoRedDetalle.php"
