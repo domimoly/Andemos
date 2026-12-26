@@ -1,6 +1,7 @@
 """Descarga los datos crudos: OpenStreetMap (Overpass), Wikidata, las carteleras y el estado de metro.cl."""
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -12,6 +13,7 @@ from andemos.exposiciones import MUSEOS, PUBLICOS
 
 DIARIAS = ("calendarios", "cineteca", "carteleras")
 SITIOS = {**carteleras.SITIOS, **MUSEOS}
+PAUSA = 60  # segundos antes de volver a los sitios que no respondieron
 TOPE = 20_000_000  # ninguna de estas páginas pesa tanto: si llega algo así, no se lee
 fallas = []
 
@@ -58,34 +60,51 @@ def pedir_redes():
     return redes
 
 
+def dos_vueltas(sitios, leer):
+    """Pasa por todos los sitios y vuelve una vez a los que no respondieron, salvo que el sitio haya dicho que no."""
+    for ultima in (False, True):
+        errores = {}
+        for sitio in sitios:
+            try:
+                leer(sitio)
+            except Exception as e:
+                errores[sitio] = e
+        sitios = [s for s, e in errores.items() if not (isinstance(e, urllib.error.HTTPError) and e.code < 500)]
+        for sitio, e in errores.items():
+            if ultima or sitio not in sitios:
+                avisar(sitio, e)
+        if ultima or not sitios:
+            return
+        time.sleep(PAUSA)
+
+
 def pedir_calendarios(ruta=RAIZ / "datos" / "calendarios.csv", pedir=pedir_texto):
     """Los de datos/calendarios.csv. Si un sitio no responde, se queda con lo último que se leyó de él."""
     antes = CRUDO / "calendarios.json"
     salida = json.loads(antes.read_text(encoding="utf-8")) if antes.exists() else {}
-    filas = [f for _, f in leer_tabla(ruta)]
-    for f in filas:
-        try:
-            texto = pedir(f["enlace"])
-            if "BEGIN:VCALENDAR" not in texto:
-                raise ValueError("no es un calendario")
-            salida[f["lugar"]] = leer_calendario(texto, f["clase"])
-        except Exception as e:
-            avisar(f["lugar"], e)
-    return {f["lugar"]: salida.get(f["lugar"], []) for f in filas}
+    filas = {f["lugar"]: f for _, f in leer_tabla(ruta)}
+
+    def leer(lugar):
+        texto = pedir(filas[lugar]["enlace"])
+        if "BEGIN:VCALENDAR" not in texto:
+            raise ValueError("no es un calendario")
+        salida[lugar] = leer_calendario(texto, filas[lugar]["clase"])
+    dos_vueltas(filas, leer)
+    return {lugar: salida.get(lugar, []) for lugar in filas}
 
 
 def pedir_carteleras(pedir=pedir_texto, hoy=None):
     """Las de los sitios que no publican un calendario. Si uno falla o cambia su página, se conserva lo último que se leyó."""
     antes, hoy = CRUDO / "carteleras.json", hoy or date.today()
     salida = json.loads(antes.read_text(encoding="utf-8")) if antes.exists() else {}
-    for sitio, (direcciones, leer) in SITIOS.items():
-        try:
-            leidas = leer("\n".join(pedir(url) for url in direcciones(hoy)), hoy)
-            if not leidas and sitio not in PUBLICOS:  # un museo puede pasar un tiempo sin exposiciones
-                raise ValueError("no se encontró ninguna función")
-            salida[sitio] = leidas
-        except Exception as e:
-            avisar(sitio, e)
+
+    def leer(sitio):
+        direcciones, lector = SITIOS[sitio]
+        leidas = lector("\n".join(pedir(url) for url in direcciones(hoy)), hoy)
+        if not leidas and sitio not in PUBLICOS:  # un museo puede pasar un tiempo sin exposiciones
+            raise ValueError("no se encontró ninguna función")
+        salida[sitio] = leidas
+    dos_vueltas(SITIOS, leer)
     return salida
 
 

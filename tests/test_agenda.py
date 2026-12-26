@@ -3,6 +3,7 @@ from datetime import date
 
 import pytest
 
+from andemos import extraer
 from andemos.agenda import dias, leer_actividades, leer_calendario, leer_cartelera, por_vencer, turnos
 from andemos.base import datos
 from andemos.extraer import pedir_calendarios
@@ -93,7 +94,8 @@ def test_calendario_de_un_teatro():
     assert (feria["desde"], feria["hasta"], feria["hora"], feria["dura"]) == ("2027-02-01", "2027-02-03", None, None)
 
 
-def test_un_calendario_caido_no_borra_los_demas(tmp_path):
+def test_un_calendario_caido_no_borra_los_demas(tmp_path, monkeypatch):
+    monkeypatch.setattr(extraer, "PAUSA", 0)
     ruta = tmp_path / "calendarios.csv"
     ruta.write_text("lugar;clase;enlace\nTeatro UC;teatro;https://malo.cl\nTeatro Uno;teatro;https://uno.cl\n", encoding="utf-8")
     salida = pedir_calendarios(ruta, lambda url: CALENDARIO if "uno" in url else "<html>Error</html>")

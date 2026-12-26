@@ -1,4 +1,5 @@
 import json
+import urllib.error
 from datetime import date
 
 import pytest
@@ -128,6 +129,7 @@ def test_no_confunde_una_pelicula_con_su_segunda_parte():
 
 def test_un_sitio_caido_conserva_lo_ultimo_que_se_leyo(monkeypatch):
     monkeypatch.setattr(modulo, "fallas", [])
+    monkeypatch.setattr(modulo, "PAUSA", 0)
 
     def pedir(url):
         if "normandie" in url:
@@ -136,6 +138,24 @@ def test_un_sitio_caido_conserva_lo_ultimo_que_se_leyo(monkeypatch):
     antes = json.loads((modulo.CRUDO / "carteleras.json").read_text(encoding="utf-8"))
     assert modulo.pedir_carteleras(pedir, HOY) == antes
     assert len(modulo.fallas) == len(modulo.SITIOS)
+
+
+def test_vuelve_una_vez_al_sitio_que_no_respondio(monkeypatch):
+    monkeypatch.setattr(modulo, "fallas", [])
+    monkeypatch.setattr(modulo, "PAUSA", 0)
+    visitas, leidos = [], []
+
+    def leer(sitio):
+        visitas.append(sitio)
+        if sitio == "caído" or sitio == "lento" and visitas.count("lento") == 1:
+            raise TimeoutError("se demoró demasiado")
+        if sitio == "cerrado":
+            raise urllib.error.HTTPError("https://x.cl", 403, "Forbidden", {}, None)
+        leidos.append(sitio)
+    modulo.dos_vueltas(["bueno", "lento", "caído", "cerrado"], leer)
+    assert leidos == ["bueno", "lento"]
+    assert visitas == ["bueno", "lento", "caído", "cerrado", "lento", "caído"]
+    assert sorted(modulo.fallas) == ["caído", "cerrado"]
 
 
 def test_las_carteleras_calzan_con_un_lugar_del_mapa(limpio):

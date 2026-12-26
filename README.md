@@ -93,7 +93,7 @@ flowchart LR
 | Entregar | La API propia, para la versión del computador | `web.py` |
 | Publicar | GitHub Actions corre las pruebas y rehace la versión en línea cada día | `exportar.py` |
 
-Si un sitio no responde, se conserva lo último que se leyó y se abre un aviso en los issues. El historial de actividades se puede descargar en [historial.csv](https://domimoly.github.io/Andemos/historial.csv).
+Si un sitio no responde, se intenta una vez más. Si sigue igual, se conserva lo último que se leyó y se abre un aviso en los issues. El historial de actividades se puede descargar en [historial.csv](https://domimoly.github.io/Andemos/historial.csv).
 
 <details>
 <summary><b>Modelo de datos</b></summary>
@@ -159,7 +159,7 @@ Se abre en <http://localhost:5050>.
 | `python -m andemos revisar` | Dice qué fichas están viejas y qué enlaces ya no abren |
 | `python -m andemos exportar` | Crea una copia en un solo archivo HTML |
 
-Las 113 pruebas (102 de los datos y 11 de la página) se corren así:
+Las 114 pruebas (103 de los datos y 11 de la página) se corren así:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
