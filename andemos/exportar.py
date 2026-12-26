@@ -13,6 +13,9 @@ from andemos.config import PAGINA, RAIZ, REGLAS, WEB
 from andemos.estado import resumen
 from andemos.extraer import pedir_texto
 
+# El aviso se decide antes de dibujar la página, para que no la empuje al aparecer
+AVISO = "try { document.getElementById('franja').hidden = !!localStorage.getItem('andemos-aviso'); } catch { /* en privado se muestra siempre */ }"
+
 
 def permisos(html):
     """La página solo puede ejecutar su propio código: si algo ajeno se cuela en los datos, el navegador lo bloquea."""
@@ -43,7 +46,7 @@ def exportar(destino=None, publica=False, pedir=pedir_texto):
     contenido = {"datos": datos(db), "estado": None if publica else resumen(db), "leido": int(time.time())}
     pasadas = historial.leer(db)
     db.close()
-    for nombre in ("mapa", "calles"):
+    for nombre in ("mapa",) if publica else ("mapa", "calles"):  # en línea las calles se bajan después, para abrir más rápido
         contenido[nombre] = json.loads((WEB / f"{nombre}.json").read_text(encoding="utf-8"))
 
     def leer(ruta):
@@ -66,10 +69,19 @@ def exportar(destino=None, publica=False, pedir=pedir_texto):
     html = re.sub(r'<script src="([^"]+)"></script>', lambda m: f"<script>{leer(m[1])}</script>", html)
     html = html.replace("<script>", f"<script>window.ANDEMOS={texto}</script>\n<script>", 1)
     if publica:
-        html = html.replace("</head>", '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icono-192.png">\n</head>', 1)
+        for antes, despues in [
+            ("</head>", '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icono-192.png">\n</head>'),
+            ('<html lang="es-CL"', '<html lang="es-CL" class="sin-red"'),
+            ('aria-label="Aviso" hidden>', 'aria-label="Aviso">'),
+            ("</aside>\n<main", f"</aside>\n<script>{AVISO}</script>\n<main"),
+        ]:
+            if html.count(antes) != 1:
+                raise ValueError(f"No encontré {antes} en index.html")
+            html = html.replace(antes, despues)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(permisos(html), encoding="utf-8", newline="\n")
     if publica:
+        shutil.copy(WEB / "calles.json", destino.parent)
         shutil.copy(RAIZ / "docs" / "red.png", destino.parent / "portada.png")
         shutil.copytree(WEB / "celular", destino.parent, dirs_exist_ok=True)
         (destino.parent / "historial.csv").write_text(historial.a_csv(pasadas), encoding="utf-8")

@@ -2,7 +2,7 @@ const CAJA = 'andemos', ESPERA = 3000;  // con mala señal, a los 3 segundos se 
 
 self.addEventListener('install', ev => {
   self.skipWaiting();
-  ev.waitUntil(caches.open(CAJA).then(c => c.addAll(['./', 'manifest.webmanifest', 'icono-192.png'])));
+  ev.waitUntil(caches.open(CAJA).then(c => c.addAll(['./', 'calles.json', 'manifest.webmanifest', 'icono-192.png'])));
 });
 self.addEventListener('activate', ev => ev.waitUntil(self.clients.claim()));
 

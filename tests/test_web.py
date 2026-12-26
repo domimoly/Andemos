@@ -68,7 +68,8 @@ def test_la_version_en_linea_conserva_el_historial(ruta, tmp_path, monkeypatch):
         raise urllib.error.HTTPError(url, 404, "no existe", {}, None)
     publica = modulo.exportar(tmp_path / "sitio" / "index.html", True, primera_vez).read_text(encoding="utf-8")
     assert '"estado":null' in publica and 'rel="manifest"' in publica
-    assert {"portada.png", "manifest.webmanifest", "sw.js", "icono-192.png", "historial.csv"} <= {a.name for a in (tmp_path / "sitio").iterdir()}
+    assert '"calles":' not in publica and re.search(r'<aside[^>]*id="franja"[^>]*aria-label="Aviso">', publica)
+    assert {"portada.png", "calles.json", "manifest.webmanifest", "sw.js", "icono-192.png", "historial.csv"} <= {a.name for a in (tmp_path / "sitio").iterdir()}
     antigua = "id;lugar;clase;titulo;desde;hasta\nx;Museo;exposicion;Ya terminó;2026-12-01;2026-12-02\n"
     modulo.exportar(tmp_path / "sitio" / "index.html", True, lambda url: antigua)
     assert "Ya terminó" in (tmp_path / "sitio" / "historial.csv").read_text(encoding="utf-8")

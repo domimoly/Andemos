@@ -32,6 +32,7 @@ function abrirRuta() {
   pagina.hidden = enMapa;
   document.querySelectorAll('.menu a').forEach(a => a.dataset.seccion === vista.seccion ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#detalle').hidden = true;
+  titular();
   if (!enMapa) {
     SECCIONES[vista.seccion]();
     pagina.scrollTop = 0;
@@ -54,6 +55,11 @@ function abrirRuta() {
   panel.scrollTop = 0;
   verMapa();
   if (porMarcar) { const id = porMarcar; porMarcar = null; setTimeout(() => marcar(id, true), 80); }
+}
+
+function titular() {
+  const lugar = estaciones[vista.estacion] ?? lineas[vista.linea], seccion = $('.menu [aria-current]')?.textContent;
+  document.title = lugar ? `${lugar.nombre} | Andemos` : vista.seccion === 'mapa' ? 'Andemos' : vista.seccion === 'acerca' ? 'Acerca de Andemos' : `${seccion} | Andemos`;
 }
 
 function contarIdeas() {
@@ -155,8 +161,6 @@ document.addEventListener('click', ev => {
 });
 
 function avisarSinRed() {
-  document.documentElement.classList.add('sin-red');
-  $('#franja').hidden = !!recordar('andemos-aviso');
   $('#franja button').addEventListener('click', () => {
     $('#franja').hidden = true;
     anotar('andemos-aviso', 1);
@@ -189,7 +193,8 @@ async function iniciar() {
     setInterval(leer, 60000);
     if (!red?.consultado) setTimeout(leer, 5000);
   }
-  dibujarCalles(fijo ? fijo.calles : await pide('calles.json'));
+  const calles = fijo?.calles ?? await pide('calles.json').catch(() => null);  // si no llegan, el mapa sirve igual
+  if (calles) dibujarCalles(calles);
 }
 
 iniciar().catch(e => {
